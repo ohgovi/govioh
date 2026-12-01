@@ -2,7 +2,20 @@
 window.ART = {
   "moods": {
     "title": "Moods",
-    "items": []
+    "items": [
+      {
+        "slug": "img-0426",
+        "title": "IMG 0426",
+        "image": "art-uploads/moods/IMG_0426.JPEG",
+        "caption": ""
+      },
+      {
+        "slug": "img-8689",
+        "title": "IMG 8689",
+        "image": "art-uploads/moods/IMG_8689.JPEG",
+        "caption": ""
+      }
+    ]
   },
   "abstract": {
     "title": "Abstract",
