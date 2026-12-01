@@ -6,68 +6,7 @@ window.ART = {
   },
   "abstract": {
     "title": "Abstract",
-    "items": [
-      {
-        "slug": "placeholder-01",
-        "title": "Abstract 01",
-        "image": "art-uploads/abstract/placeholder-01.svg",
-        "caption": "Placeholder. Replace the image and this text, or delete both files."
-      },
-      {
-        "slug": "placeholder-02",
-        "title": "Abstract 02",
-        "image": "art-uploads/abstract/placeholder-02.svg",
-        "caption": "Placeholder. Replace the image and this text, or delete both files."
-      },
-      {
-        "slug": "placeholder-03",
-        "title": "Abstract 03",
-        "image": "art-uploads/abstract/placeholder-03.svg",
-        "caption": "Placeholder. Replace the image and this text, or delete both files."
-      },
-      {
-        "slug": "placeholder-04",
-        "title": "Abstract 04",
-        "image": "art-uploads/abstract/placeholder-04.svg",
-        "caption": "Placeholder. Replace the image and this text, or delete both files."
-      },
-      {
-        "slug": "placeholder-05",
-        "title": "Abstract 05",
-        "image": "art-uploads/abstract/placeholder-05.svg",
-        "caption": "Placeholder. Replace the image and this text, or delete both files."
-      },
-      {
-        "slug": "placeholder-06",
-        "title": "Abstract 06",
-        "image": "art-uploads/abstract/placeholder-06.svg",
-        "caption": "Placeholder. Replace the image and this text, or delete both files."
-      },
-      {
-        "slug": "placeholder-07",
-        "title": "Abstract 07",
-        "image": "art-uploads/abstract/placeholder-07.svg",
-        "caption": "Placeholder. Replace the image and this text, or delete both files."
-      },
-      {
-        "slug": "placeholder-08",
-        "title": "Abstract 08",
-        "image": "art-uploads/abstract/placeholder-08.svg",
-        "caption": "Placeholder. Replace the image and this text, or delete both files."
-      },
-      {
-        "slug": "placeholder-09",
-        "title": "Abstract 09",
-        "image": "art-uploads/abstract/placeholder-09.svg",
-        "caption": "Placeholder. Replace the image and this text, or delete both files."
-      },
-      {
-        "slug": "placeholder-10",
-        "title": "Abstract 10",
-        "image": "art-uploads/abstract/placeholder-10.svg",
-        "caption": "Placeholder. Replace the image and this text, or delete both files."
-      }
-    ]
+    "items": []
   },
   "people": {
     "title": "People",
@@ -136,67 +75,6 @@ window.ART = {
   },
   "miscellaneous": {
     "title": "Miscellaneous",
-    "items": [
-      {
-        "slug": "placeholder-01",
-        "title": "Miscellaneous 01",
-        "image": "art-uploads/miscellaneous/placeholder-01.svg",
-        "caption": "Placeholder. Replace the image and this text, or delete both files."
-      },
-      {
-        "slug": "placeholder-02",
-        "title": "Miscellaneous 02",
-        "image": "art-uploads/miscellaneous/placeholder-02.svg",
-        "caption": "Placeholder. Replace the image and this text, or delete both files."
-      },
-      {
-        "slug": "placeholder-03",
-        "title": "Miscellaneous 03",
-        "image": "art-uploads/miscellaneous/placeholder-03.svg",
-        "caption": "Placeholder. Replace the image and this text, or delete both files."
-      },
-      {
-        "slug": "placeholder-04",
-        "title": "Miscellaneous 04",
-        "image": "art-uploads/miscellaneous/placeholder-04.svg",
-        "caption": "Placeholder. Replace the image and this text, or delete both files."
-      },
-      {
-        "slug": "placeholder-05",
-        "title": "Miscellaneous 05",
-        "image": "art-uploads/miscellaneous/placeholder-05.svg",
-        "caption": "Placeholder. Replace the image and this text, or delete both files."
-      },
-      {
-        "slug": "placeholder-06",
-        "title": "Miscellaneous 06",
-        "image": "art-uploads/miscellaneous/placeholder-06.svg",
-        "caption": "Placeholder. Replace the image and this text, or delete both files."
-      },
-      {
-        "slug": "placeholder-07",
-        "title": "Miscellaneous 07",
-        "image": "art-uploads/miscellaneous/placeholder-07.svg",
-        "caption": "Placeholder. Replace the image and this text, or delete both files."
-      },
-      {
-        "slug": "placeholder-08",
-        "title": "Miscellaneous 08",
-        "image": "art-uploads/miscellaneous/placeholder-08.svg",
-        "caption": "Placeholder. Replace the image and this text, or delete both files."
-      },
-      {
-        "slug": "placeholder-09",
-        "title": "Miscellaneous 09",
-        "image": "art-uploads/miscellaneous/placeholder-09.svg",
-        "caption": "Placeholder. Replace the image and this text, or delete both files."
-      },
-      {
-        "slug": "placeholder-10",
-        "title": "Miscellaneous 10",
-        "image": "art-uploads/miscellaneous/placeholder-10.svg",
-        "caption": "Placeholder. Replace the image and this text, or delete both files."
-      }
-    ]
+    "items": []
   }
 };
