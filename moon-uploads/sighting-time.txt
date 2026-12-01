@@ -1,0 +1,2 @@
+# Optional. Write the sighting time on the line below, e.g. 2026-11-30T20:15:00+05:30
+# Leave it empty to show the time you uploaded the photo instead.
