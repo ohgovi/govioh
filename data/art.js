@@ -2,68 +2,7 @@
 window.ART = {
   "moods": {
     "title": "Moods",
-    "items": [
-      {
-        "slug": "placeholder-01",
-        "title": "Moods 01",
-        "image": "art-uploads/moods/placeholder-01.svg",
-        "caption": "Placeholder. Replace the image and this text, or delete both files."
-      },
-      {
-        "slug": "placeholder-02",
-        "title": "Moods 02",
-        "image": "art-uploads/moods/placeholder-02.svg",
-        "caption": "Placeholder. Replace the image and this text, or delete both files."
-      },
-      {
-        "slug": "placeholder-03",
-        "title": "Moods 03",
-        "image": "art-uploads/moods/placeholder-03.svg",
-        "caption": "Placeholder. Replace the image and this text, or delete both files."
-      },
-      {
-        "slug": "placeholder-04",
-        "title": "Moods 04",
-        "image": "art-uploads/moods/placeholder-04.svg",
-        "caption": "Placeholder. Replace the image and this text, or delete both files."
-      },
-      {
-        "slug": "placeholder-05",
-        "title": "Moods 05",
-        "image": "art-uploads/moods/placeholder-05.svg",
-        "caption": "Placeholder. Replace the image and this text, or delete both files."
-      },
-      {
-        "slug": "placeholder-06",
-        "title": "Moods 06",
-        "image": "art-uploads/moods/placeholder-06.svg",
-        "caption": "Placeholder. Replace the image and this text, or delete both files."
-      },
-      {
-        "slug": "placeholder-07",
-        "title": "Moods 07",
-        "image": "art-uploads/moods/placeholder-07.svg",
-        "caption": "Placeholder. Replace the image and this text, or delete both files."
-      },
-      {
-        "slug": "placeholder-08",
-        "title": "Moods 08",
-        "image": "art-uploads/moods/placeholder-08.svg",
-        "caption": "Placeholder. Replace the image and this text, or delete both files."
-      },
-      {
-        "slug": "placeholder-09",
-        "title": "Moods 09",
-        "image": "art-uploads/moods/placeholder-09.svg",
-        "caption": "Placeholder. Replace the image and this text, or delete both files."
-      },
-      {
-        "slug": "placeholder-10",
-        "title": "Moods 10",
-        "image": "art-uploads/moods/placeholder-10.svg",
-        "caption": "Placeholder. Replace the image and this text, or delete both files."
-      }
-    ]
+    "items": []
   },
   "abstract": {
     "title": "Abstract",
