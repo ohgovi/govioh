@@ -217,3 +217,10 @@ main > *:nth-child(4) { animation-delay: .24s; }
   body { padding-top: 8vh; }
   .theme-toggle { top: 14px; left: 16px; }
 }
+
+/* Instagram reel (tap to load) */
+.ig { margin: 0 0 24px; max-width: 400px; }
+.ig-thumb, .ig iframe { display: block; width: 100%; height: 700px; max-height: 80vh; min-height: 480px; border: 1px solid var(--fg); }
+.ig-thumb { position: relative; padding: 0; cursor: pointer; background: var(--bg); }
+.ig-thumb .yt-play { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); }
+.ig-thumb:hover .yt-play { background: var(--fg); color: var(--bg); }

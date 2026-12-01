@@ -120,6 +120,7 @@
     var crumbs = document.querySelector(".crumbs");
     if (crumbs) crumbs.appendChild(document.createTextNode(" / " + title));
     document.querySelectorAll("[data-youtube]").forEach(youtube);
+    document.querySelectorAll("[data-instagram]").forEach(instagram);
     var list = itemsOf(group, cat);
     var n = indexOf(list, slug);
     var spot = document.getElementById("song-nav");
@@ -143,6 +144,28 @@
       var f = el("iframe");
       f.src = "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1";
       f.title = "YouTube video";
+      f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+      f.allowFullscreen = true;
+      box.replaceChild(f, btn);
+    });
+    box.appendChild(btn);
+  }
+
+  // Click-to-play Instagram reel (Instagram only loads after a tap)
+  function instagram(box) {
+    var m = (box.getAttribute("data-instagram") || "").match(/instagram\.com\/(?:reel|reels|p)\/([\w-]+)/);
+    if (!m) { box.className = "ig empty"; box.textContent = "Add an Instagram link to show the reel here."; return; }
+    var id = m[1];
+    var btn = el("button", "ig-thumb");
+    btn.type = "button";
+    btn.setAttribute("aria-label", "Play reel");
+    btn.setAttribute("data-testid", "instagram-preview");
+    btn.appendChild(el("span", "yt-play", "\u25B6 Play reel"));
+    btn.addEventListener("click", function () {
+      var f = el("iframe");
+      f.src = "https://www.instagram.com/reel/" + id + "/embed/";
+      f.title = "Instagram reel";
+      f.setAttribute("scrolling", "no");
       f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
       f.allowFullscreen = true;
       box.replaceChild(f, btn);

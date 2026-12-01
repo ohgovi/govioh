@@ -50,8 +50,8 @@ Do not edit `words.html` or the `words/` folder by hand, they are rebuilt each t
 
 ## Videos — one HTML file per video (Existentialism, Italian)
 
-Same idea as songs: `videos/existentialism/` (YouTube Shorts, with a tap-to-play preview) and `videos/italian/` (24 Instagram reel placeholders, `reel-01.html` … `reel-24.html`).
-Open a file on GitHub, tap the pencil and change the title line (`<h1>`), the YouTube link (`data-youtube` and the button's `href`) or, for Italian, the Instagram link in the button's `href`.
+Same idea as songs: `videos/existentialism/` (YouTube Shorts, with a tap-to-play preview) and `videos/italian/` (your 21 Instagram reels, `reel-01.html` … `reel-21.html`, with a tap-to-play Instagram player).
+Open a file on GitHub, tap the pencil and change the title line (`<h1>`), the YouTube link (`data-youtube` and the button's `href`) or, for Italian, the Instagram link (in `data-instagram` and in the button's `href`).
 To add one, copy a file in the same folder under a new name and edit it. To remove one, delete its file. The **Build site** workflow updates the lists, Prev / Next and Anything.
 
 ## Most recent moon sighting
