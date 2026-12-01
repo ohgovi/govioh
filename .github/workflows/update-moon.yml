@@ -22,12 +22,15 @@ jobs:
         with:
           fetch-depth: 0
 
+      - name: Install image tools (converts iPhone HEIC photos)
+        run: pip install pillow pillow-heif
+
       - name: Select newest uploaded image and update website
         run: |
           python3 - <<'PY'
           import pathlib, subprocess, shutil, json, datetime, sys
           folder = pathlib.Path("moon-uploads")
-          allowed = {".jpg", ".jpeg", ".png", ".webp", ".gif"}
+          allowed = {".jpg", ".jpeg", ".png", ".webp", ".gif", ".heic", ".heif"}
           candidates = [p for p in folder.rglob("*") if p.is_file() and p.suffix.lower() in allowed]
           if not candidates:
               print("No supported moon images found; nothing to update.")
@@ -43,8 +46,17 @@ jobs:
           for old in target_dir.glob("latest.*"):
               if old.name != "latest.json":
                   old.unlink()
-          target = target_dir / ("latest" + newest.suffix.lower())
-          shutil.copy2(newest, target)
+          if newest.suffix.lower() in {".heic", ".heif"}:
+              # Browsers cannot show HEIC (iPhone photos), so convert to JPG.
+              from PIL import Image, ImageOps
+              import pillow_heif
+              pillow_heif.register_heif_opener()
+              target = target_dir / "latest.jpg"
+              img = ImageOps.exif_transpose(Image.open(newest)).convert("RGB")
+              img.save(target, "JPEG", quality=90)
+          else:
+              target = target_dir / ("latest" + newest.suffix.lower())
+              shutil.copy2(newest, target)
           # Optional manual sighting time in sighting-time.txt, e.g. 2026-11-30T20:15:00+05:30
           uploaded_at = datetime.datetime.fromtimestamp(timestamp, datetime.timezone.utc).isoformat()
           time_file = folder / "sighting-time.txt"
