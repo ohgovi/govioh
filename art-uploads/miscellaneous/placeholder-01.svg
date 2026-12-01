@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">
+<rect width="800" height="800" fill="#fff"/>
+<rect x="325" y="325" width="150" height="150" fill="none" stroke="#000" stroke-width="4" transform="rotate(9 400 400)"/>
+<text x="40" y="760" font-family="Courier New, monospace" font-size="28" fill="#000">MISCELLANEOUS 01 / PLACEHOLDER</text>
+</svg>

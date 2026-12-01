@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">
+<rect width="800" height="800" fill="#fff"/>
+<line x1="80" y1="120" x2="720" y2="680" stroke="#000" stroke-width="3"/><line x1="151" y1="120" x2="649" y2="680" stroke="#000" stroke-width="3"/><line x1="222" y1="120" x2="578" y2="680" stroke="#000" stroke-width="3"/><line x1="293" y1="120" x2="507" y2="680" stroke="#000" stroke-width="3"/><line x1="364" y1="120" x2="436" y2="680" stroke="#000" stroke-width="3"/><line x1="435" y1="120" x2="365" y2="680" stroke="#000" stroke-width="3"/><line x1="506" y1="120" x2="294" y2="680" stroke="#000" stroke-width="3"/><line x1="577" y1="120" x2="223" y2="680" stroke="#000" stroke-width="3"/><line x1="648" y1="120" x2="152" y2="680" stroke="#000" stroke-width="3"/><line x1="719" y1="120" x2="81" y2="680" stroke="#000" stroke-width="3"/>
+<text x="40" y="760" font-family="Courier New, monospace" font-size="28" fill="#000">ABSTRACT 07 / PLACEHOLDER</text>
+</svg>
