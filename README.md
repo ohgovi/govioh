@@ -4,7 +4,7 @@ Version 1 of the site, with the moon page, moon workflow and full footer from Ve
 
 ## Publish on GitHub Pages
 
-1. Upload **all files and folders** (including the hidden `.github` folder) to your repository's `main` branch.
+1. Upload all the files and folders to your repository's `main` branch. GitHub's upload skips anything starting with a dot, so the **`.github` folder will not upload**: add its two workflow files by hand, following `setup-hidden-files/READ-ME-FIRST.txt` (about two minutes, once).
 2. **Settings → Pages**: choose **Deploy from a branch**, `main`, `/ (root)`, Save.
 3. **One-time setup:** **Settings → Actions → General → Workflow permissions** → choose **Read and write permissions** → Save. The blog, art and moon workflows need this to publish for you.
 

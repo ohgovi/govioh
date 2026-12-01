@@ -1,0 +1,18 @@
+ONE-TIME SETUP: the .github folder
+
+GitHub's "Upload files" skips any folder or file whose name starts with a dot, so the
+.github folder (which holds the workflows that rebuild your lists and update the moon photo)
+will not upload with everything else. Add its two files by hand, once:
+
+For each of the two files in this folder (build-site.yml.txt and update-moon.yml.txt):
+
+1. On your repository page: Add file > Create new file.
+2. In the name box type exactly:   .github/workflows/build-site.yml
+   (typing the slashes creates the folders). For the other file:   .github/workflows/update-moon.yml
+3. Open the matching .txt file from this folder, select all, copy, and paste it into the big box.
+4. Commit changes.
+
+Then: Settings > Actions > General > Workflow permissions > Read and write permissions > Save.
+
+After that you can delete this setup-hidden-files folder from the repository; it is not needed.
+(The assets folder is no longer needed either: the moon workflow creates assets/moon itself the first time you upload a moon photo.)
