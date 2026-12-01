@@ -39,17 +39,32 @@
 
   var art = document.getElementById("art");
   if (art) {
-    var pieces = itemsOf(ART, catId);
+    // "Show all" page (data-cat="all"): every piece from every category, in a new random order each visit
+    var pieces = [];
+    if (catId === "all") {
+      Object.keys(ART).forEach(function (c) {
+        itemsOf(ART, c).forEach(function (it) { pieces.push({ cat: c, it: it }); });
+      });
+      for (var k = pieces.length - 1; k > 0; k--) {
+        var j = Math.floor(Math.random() * (k + 1));
+        var tmp = pieces[k]; pieces[k] = pieces[j]; pieces[j] = tmp;
+      }
+      var shuffle = document.getElementById("shuffle");
+      if (shuffle) shuffle.addEventListener("click", function () { location.reload(); });
+    } else {
+      itemsOf(ART, catId).forEach(function (it) { pieces.push({ cat: catId, it: it }); });
+    }
     if (!pieces.length) art.appendChild(emptyBox());
-    pieces.forEach(function (it) {
+    pieces.forEach(function (p) {
+      var it = p.it;
       var fig = el("figure");
-      var a = link(artUrl(catId, it.slug));
+      var a = link(artUrl(p.cat, it.slug));
       var img = el("img");
       img.src = it.image; img.alt = it.title || "Artwork"; img.loading = "lazy";
       a.appendChild(img);
       fig.appendChild(a);
       var cap = el("figcaption");
-      cap.appendChild(link(artUrl(catId, it.slug), it.title || "Untitled"));
+      cap.appendChild(link(artUrl(p.cat, it.slug), it.title || "Untitled"));
       if (it.caption) cap.appendChild(document.createTextNode(" \u2014 " + it.caption));
       fig.appendChild(cap);
       art.appendChild(fig);

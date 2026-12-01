@@ -127,24 +127,42 @@ def build_words():
     return len(entries)
 
 
+def pretty(name):
+    return re.sub(r"[-_]+", " ", name).strip()
+
+
 def build_art():
+    """Every image anywhere under art-uploads/<category>/ is a piece (folders are fine).
+
+    Text (optional): <image name>.txt next to the image, or, inside a folder that holds
+    a single image, any .txt in that folder. Line 1 = title, the rest = caption.
+    No text: the folder name (single image in a folder) or the file name is the title.
+    """
     out, total = {}, 0
     for cat, cat_title in ART_CATS.items():
         folder = ROOT / "art-uploads" / cat
         folder.mkdir(parents=True, exist_ok=True)
+        images = [p for p in folder.rglob("*")
+                  if p.is_file() and p.suffix.lower() in IMAGES
+                  and not any(part.startswith((".", "__")) for part in p.relative_to(folder).parts)]
         pieces, used = [], set()
-        for img in sorted(folder.iterdir()):
-            if not img.is_file() or img.suffix.lower() not in IMAGES:
-                continue
+        for img in sorted(images, key=lambda p: p.relative_to(folder).as_posix().lower()):
+            rel = img.relative_to(folder)
+            siblings = [p for p in img.parent.iterdir() if p.is_file() and p.suffix.lower() in IMAGES]
+            alone = img.parent != folder and len(siblings) == 1
             txt = img.with_suffix(".txt")
-            title, date, paragraphs = read_text(txt) if txt.exists() else ("", None, [])
+            if not txt.exists() and alone:
+                txts = sorted(img.parent.glob("*.txt"))
+                txt = txts[0] if txts else None
+            title, date, paragraphs = read_text(txt) if txt and txt.exists() else ("", None, [])
+            fallback = pretty(img.parent.name if alone else img.stem)
             when = date or added_time(img)
-            pieces.append({"slug": unique(slugify(img.stem), used),
-                           "title": title or img.stem.replace("-", " ").replace("_", " "),
-                           "image": f"art-uploads/{cat}/{quote(img.name)}",
+            slug_source = "-".join(rel.with_suffix("").parts)
+            pieces.append({"slug": unique(slugify(slug_source), used),
+                           "title": title or fallback,
+                           "image": "/".join(quote(part) for part in img.relative_to(ROOT).parts),
                            "caption": " ".join(paragraphs),
-                           "date": nice_date(date) if date else "",
-                           "_sort": (-when.timestamp(), img.name)})
+                           "_sort": (-when.timestamp(), rel.as_posix().lower())})
         pieces.sort(key=lambda p: p.pop("_sort"))
         out[cat] = {"title": cat_title, "items": pieces}
         total += len(pieces)
