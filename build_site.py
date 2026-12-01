@@ -1,0 +1,208 @@
+#!/usr/bin/env python3
+# Builds the site from the upload folders:
+#   blog-uploads/*.txt         -> words.html, words/<name>.html, words/posts.js
+#   art-uploads/<category>/    -> data/art.js   (an image + a .txt with the same name)
+#   music/<category>/*.html    -> data/music.js (one hand-edited page per song)
+#   videos/<category>/*.html   -> data/videos.js (one hand-edited page per video)
+import datetime
+import html
+import json
+import pathlib
+import re
+import subprocess
+from urllib.parse import quote
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+TPL = ROOT / "templates"
+DATA = ROOT / "data"
+WORDS = ROOT / "words"
+IMAGES = {".jpg", ".jpeg", ".png", ".webp", ".gif", ".svg", ".avif"}
+ART_CATS = {"moods": "Moods", "abstract": "Abstract", "people": "People", "miscellaneous": "Miscellaneous", "ai": "AI"}
+MUSIC_CATS = {"english": "English", "other": "Other", "without-words": "Without words"}
+VIDEO_CATS = {"existentialism": "Existentialism", "italian": "Italian"}
+FORMATS = ["%d %B %Y", "%d %b %Y", "%B %d %Y", "%B %d, %Y", "%b %d, %Y", "%Y-%m-%d", "%d/%m/%Y", "%d-%m-%Y", "%d.%m.%Y"]
+
+
+def parse_date(text):
+    text = text.strip().rstrip(".")
+    for f in FORMATS:
+        try:
+            return datetime.datetime.strptime(text, f)
+        except ValueError:
+            pass
+    return None
+
+
+def added_time(path):
+    try:
+        out = subprocess.run(["git", "log", "--diff-filter=A", "--format=%ct", "--", str(path)],
+                             cwd=ROOT, capture_output=True, text=True).stdout.split()
+        if out:
+            return datetime.datetime.fromtimestamp(int(out[-1]))
+    except (FileNotFoundError, ValueError):
+        pass
+    return datetime.datetime.fromtimestamp(int(path.stat().st_mtime))
+
+
+def slugify(name):
+    return re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-") or "item"
+
+
+def unique(slug, used):
+    base, n = slug, 2
+    while slug in used:
+        slug, n = f"{base}-{n}", n + 1
+    used.add(slug)
+    return slug
+
+
+def read_text(path):
+    """Line 1 = title, optional line 2 = date, the rest = paragraphs."""
+    lines = path.read_text(encoding="utf-8-sig", errors="replace").replace("\r\n", "\n").split("\n")
+    while lines and not lines[0].strip():
+        lines.pop(0)
+    if not lines:
+        return "", None, []
+    title = lines.pop(0).strip()
+    date = parse_date(lines[0]) if lines and lines[0].strip() else None
+    if date:
+        lines.pop(0)
+    paragraphs = [p.strip() for p in re.split(r"\n\s*\n", "\n".join(lines)) if p.strip()]
+    return title, date, paragraphs
+
+
+def fill(template, **values):
+    for key, value in values.items():
+        template = template.replace("{{" + key + "}}", value)
+    return template
+
+
+def write_js(name, var, data):
+    DATA.mkdir(exist_ok=True)
+    (DATA / name).write_text("// Built automatically by scripts/build_site.py. Do not edit.\nwindow." + var + " = "
+                             + json.dumps(data, ensure_ascii=False, indent=2) + ";\n", encoding="utf-8")
+
+
+def nice_date(d):
+    return f"{d.day} {d.strftime('%B %Y')}"
+
+
+def build_words():
+    src = ROOT / "blog-uploads"
+    src.mkdir(exist_ok=True)
+    WORDS.mkdir(exist_ok=True)
+    entries = []
+    for path in sorted(src.glob("*.txt")):
+        title, date, paragraphs = read_text(path)
+        if not title:
+            continue
+        when = date or added_time(path)
+        body = "\n".join("    <p>" + "<br>\n".join(html.escape(l.strip()) for l in p.split("\n")) + "</p>"
+                         for p in paragraphs)
+        entries.append({"title": title, "when": when, "date": nice_date(when), "body": body,
+                        "source": path.name, "slug": slugify(re.sub(r"^\d+[-_ ]+", "", path.stem))})
+    entries.sort(key=lambda e: (-e["when"].timestamp(), e["source"]))
+    used = set()
+    for e in entries:
+        e["slug"] = unique(e["slug"], used)
+
+    tpl = (TPL / "entry.html").read_text(encoding="utf-8")
+    for old in WORDS.glob("*.html"):
+        if old.stem not in used:
+            old.unlink()
+    for e in entries:
+        page = fill(tpl, TITLE=html.escape(e["title"]), SLUG=e["slug"], DATE=e["date"],
+                    BODY=e["body"], SOURCE=html.escape(e["source"]))
+        (WORDS / f"{e['slug']}.html").write_text(page, encoding="utf-8")
+
+    items = "\n".join(
+        f'    <li><a href="words/{e["slug"]}.html">{html.escape(e["title"])}</a><span class="date">{e["date"]}</span></li>'
+        for e in entries
+    ) or '    <li class="empty">Nothing here yet.</li>'
+    (ROOT / "words.html").write_text(fill((TPL / "words.html").read_text(encoding="utf-8"), POSTS=items),
+                                     encoding="utf-8")
+    manifest = [{"slug": e["slug"], "title": e["title"], "date": e["date"]} for e in entries]
+    (WORDS / "posts.js").write_text("// Built automatically from blog-uploads/. Do not edit.\nwindow.POSTS = "
+                                    + json.dumps(manifest, ensure_ascii=False, indent=2) + ";\n", encoding="utf-8")
+    return len(entries)
+
+
+def pretty(name):
+    return re.sub(r"[-_]+", " ", name).strip()
+
+
+def build_art():
+    """Every image anywhere under art-uploads/<category>/ is a piece (folders are fine).
+
+    Text (optional): <image name>.txt next to the image, or, inside a folder that holds
+    a single image, any .txt in that folder. Line 1 = title, the rest = caption.
+    No text: the folder name (single image in a folder) or the file name is the title.
+    """
+    out, total = {}, 0
+    for cat, cat_title in ART_CATS.items():
+        folder = ROOT / "art-uploads" / cat
+        folder.mkdir(parents=True, exist_ok=True)
+        images = [p for p in folder.rglob("*")
+                  if p.is_file() and p.suffix.lower() in IMAGES
+                  and not any(part.startswith((".", "__")) for part in p.relative_to(folder).parts)]
+        pieces, used = [], set()
+        for img in sorted(images, key=lambda p: p.relative_to(folder).as_posix().lower()):
+            rel = img.relative_to(folder)
+            siblings = [p for p in img.parent.iterdir() if p.is_file() and p.suffix.lower() in IMAGES]
+            alone = img.parent != folder and len(siblings) == 1
+            txt = img.with_suffix(".txt")
+            if not txt.exists() and alone:
+                txts = sorted(img.parent.glob("*.txt"))
+                txt = txts[0] if txts else None
+            title, date, paragraphs = read_text(txt) if txt and txt.exists() else ("", None, [])
+            fallback = pretty(img.parent.name if alone else img.stem)
+            when = date or added_time(img)
+            slug_source = "-".join(rel.with_suffix("").parts)
+            pieces.append({"slug": unique(slugify(slug_source), used),
+                           "title": title or fallback,
+                           "image": "/".join(quote(part) for part in img.relative_to(ROOT).parts),
+                           "caption": " ".join(paragraphs),
+                           "_sort": (-when.timestamp(), rel.as_posix().lower())})
+        pieces.sort(key=lambda p: p.pop("_sort"))
+        out[cat] = {"title": cat_title, "items": pieces}
+        total += len(pieces)
+    write_js("art.js", "ART", out)
+    return total
+
+
+def clean(fragment):
+    return html.unescape(re.sub(r"<[^>]+>", "", fragment)).strip()
+
+
+def build_pages(folder_name, cats, js_name, var):
+    """One hand-edited HTML page per item in <folder_name>/<category>/ -> data/<js_name>."""
+    out, total = {}, 0
+    for cat in cats:
+        (ROOT / folder_name / cat).mkdir(parents=True, exist_ok=True)
+    for folder in sorted(p for p in (ROOT / folder_name).iterdir() if p.is_dir()):
+        items = []
+        for page in sorted(folder.glob("*.html")):
+            text = page.read_text(encoding="utf-8", errors="replace")
+            text = re.sub(r"<!--.*?-->", "", text, flags=re.S)
+            h1 = re.search(r"<h1[^>]*>(.*?)</h1>", text, re.S)
+            note = re.search(r'<p class="note">(.*?)</p>', text, re.S)
+            items.append({"slug": page.stem, "title": clean(h1.group(1)) if h1 else page.stem,
+                          "note": clean(note.group(1)) if note else "",
+                          "url": f"{folder_name}/{folder.name}/{quote(page.name)}"})
+        out[folder.name] = {"title": cats.get(folder.name, folder.name.replace("-", " ").capitalize()),
+                            "items": items}
+        total += len(items)
+    write_js(js_name, var, out)
+    return total
+
+
+def build_music():
+    return build_pages("music", MUSIC_CATS, "music.js", "MUSIC")
+
+
+def build_videos():
+    return build_pages("videos", VIDEO_CATS, "videos.js", "VIDEOS")
+
+
+if __name__ == "__main__":
+    print(f"Built {build_words()} words entries, {build_art()} art pieces, {build_music()} songs, {build_videos()} videos.")

@@ -15,5 +15,9 @@ window.ART = {
   "miscellaneous": {
     "title": "Miscellaneous",
     "items": []
+  },
+  "ai": {
+    "title": "AI",
+    "items": []
   }
 };
