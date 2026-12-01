@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anything · Govi Oh</title>
+<link rel="stylesheet" href="style.css">
+<script src="site.js"></script>
+<script src="data/art.js"></script>
+<script src="data/music.js"></script>
+<script src="data/videos.js"></script>
+<script src="words/posts.js"></script>
+<script>
+// Pick one random single item from every category (never the one you came from).
+// The lists are built automatically from art-uploads/, music/, videos/ and blog-uploads/.
+(function () {
+  var art = window.ART || {};
+  var music = window.MUSIC || {};
+  var videos = window.VIDEOS || {};
+  var posts = Array.isArray(window.POSTS) ? window.POSTS : [];
+  var pool = [];
+  Object.keys(art).forEach(function (cat) {
+    (art[cat].items || []).forEach(function (it) {
+      pool.push({ id: "a-" + cat + "-" + it.slug, url: "item.html?c=" + encodeURIComponent(cat) + "&id=" + encodeURIComponent(it.slug) + "&anything" });
+    });
+  });
+  Object.keys(music).forEach(function (cat) {
+    (music[cat].items || []).forEach(function (it) {
+      pool.push({ id: "m-" + cat + "-" + it.slug, url: it.url + "?anything" });
+    });
+  });
+  Object.keys(videos).forEach(function (cat) {
+    (videos[cat].items || []).forEach(function (it) {
+      pool.push({ id: "v-" + cat + "-" + it.slug, url: it.url + "?anything" });
+    });
+  });
+  posts.forEach(function (p) {
+    pool.push({ id: "w-" + p.slug, url: "words/" + p.slug + ".html?anything" });
+  });
+  var m = location.search.match(/[?&]from=([^&]+)/);
+  var from = m ? decodeURIComponent(m[1]) : "";
+  var choices = pool.filter(function (p) { return p.id !== from; });
+  if (!choices.length) return;
+  location.replace(choices[Math.floor(Math.random() * choices.length)].url);
+})();
+</script>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+</head>
+<body>
+<main>
+  <noscript><p><a href="index.html">Home</a></p></noscript>
+  <p>...</p>
+</main>
+</body>
+</html>
