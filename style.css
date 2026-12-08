@@ -224,3 +224,15 @@ main > *:nth-child(4) { animation-delay: .24s; }
 .ig-thumb { position: relative; padding: 0; cursor: pointer; background: var(--bg); }
 .ig-thumb .yt-play { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); }
 .ig-thumb:hover .yt-play { background: var(--fg); color: var(--bg); }
+
+/* "Show all" buttons on list pages */
+.show-all { margin: 0 0 40px; }
+
+/* Words entries: formatting from the text files */
+.post article p.g1, .post article div.g1 { margin-top: 2.8em; }
+.post article p.g2, .post article div.g2 { margin-top: 4.2em; }
+.post article p.g3, .post article div.g3 { margin-top: 5.6em; }
+.post article div.para { font-family: "Editorial New", Georgia, "Times New Roman", serif; font-size: 20px; line-height: 1.7; margin: 0 0 1.4em; }
+.post article .tab { display: inline-block; width: 2em; }
+.post article .cl { display: block; text-align: center; }
+.post article ul.plist { margin: 0 0 1.4em; padding-left: 1.4em; font-family: "Editorial New", Georgia, "Times New Roman", serif; font-size: 20px; line-height: 1.7; }
