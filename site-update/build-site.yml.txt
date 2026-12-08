@@ -1,0 +1,47 @@
+name: Build site (words, art, music, videos)
+
+on:
+  push:
+    paths:
+      - 'blog-uploads/**'
+      - 'art-uploads/**'
+      - 'music/**'
+      - 'videos/**'
+      - 'templates/**'
+      - 'scripts/build_site.py'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: site-bot
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Install image tools (converts iPhone HEIC photos)
+        run: pip install pillow pillow-heif
+
+      - name: Rebuild words entries, art lists, song and video lists
+        run: python3 scripts/build_site.py
+
+      - name: Commit the result
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A words.html words/ data/ art-uploads/
+          if git diff --cached --quiet; then
+            echo "Nothing changed."
+          else
+            git commit -m "Rebuild site content"
+            git pull --rebase
+            git push
+          fi

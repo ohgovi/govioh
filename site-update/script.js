@@ -19,6 +19,22 @@
     return a;
   }
   function artUrl(cat, slug) { return "item.html?c=" + encodeURIComponent(cat) + "&id=" + encodeURIComponent(slug); }
+  function shuffled(list) {
+    for (var k = list.length - 1; k > 0; k--) {
+      var j = Math.floor(Math.random() * (k + 1));
+      var t = list[k]; list[k] = list[j]; list[j] = t;
+    }
+    return list;
+  }
+  function flatten(group) {
+    var all = [];
+    Object.keys(group).forEach(function (c) { itemsOf(group, c).forEach(function (it) { all.push(it); }); });
+    return all;
+  }
+  function onShuffle() {
+    var b = document.getElementById("shuffle");
+    if (b) b.addEventListener("click", function () { location.reload(); });
+  }
   function emptyBox() { return el("div", "empty", "Nothing here yet."); }
 
   // ---------- category page (data-cat on <body>) ----------
@@ -26,8 +42,13 @@
 
   var tracks = document.getElementById("tracks");
   if (tracks) {
-    var songs = itemsOf(MUSIC, catId);
-    if (!songs.length) songs = itemsOf(VIDEOS, catId);
+    var songs;
+    if (catId === "all-music") { songs = shuffled(flatten(MUSIC)); onShuffle(); }
+    else if (catId === "all-videos") { songs = shuffled(flatten(VIDEOS)); onShuffle(); }
+    else {
+      songs = itemsOf(MUSIC, catId);
+      if (!songs.length) songs = itemsOf(VIDEOS, catId);
+    }
     if (!songs.length) tracks.parentNode.appendChild(emptyBox());
     songs.forEach(function (it) {
       var li = el("li");
@@ -35,6 +56,20 @@
       if (it.note) li.appendChild(el("span", "music-note", it.note));
       tracks.appendChild(li);
     });
+  }
+
+  // "Show all" for Words: every entry in a new random order each visit
+  var shuffledPosts = document.getElementById("shuffled-posts");
+  if (shuffledPosts) {
+    var posts = shuffled((Array.isArray(window.POSTS) ? window.POSTS : []).slice());
+    if (!posts.length) shuffledPosts.parentNode.appendChild(emptyBox());
+    posts.forEach(function (p) {
+      var li = el("li");
+      li.appendChild(link("words/" + encodeURIComponent(p.slug) + ".html", p.title || "Untitled"));
+      if (p.date) li.appendChild(el("span", "date", p.date));
+      shuffledPosts.appendChild(li);
+    });
+    onShuffle();
   }
 
   var art = document.getElementById("art");
