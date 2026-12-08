@@ -4,15 +4,9 @@ window.ART = {
     "title": "Moods",
     "items": [
       {
-        "slug": "img-4562",
-        "title": "IMG 4562",
-        "image": "art-uploads/moods/IMG_4562.jpg",
-        "caption": ""
-      },
-      {
-        "slug": "img-4628",
-        "title": "IMG 4628",
-        "image": "art-uploads/moods/IMG_4628.jpg",
+        "slug": "img-4305",
+        "title": "IMG 4305",
+        "image": "art-uploads/moods/IMG_4305.jpg",
         "caption": ""
       },
       {
@@ -28,21 +22,27 @@ window.ART = {
         "caption": ""
       },
       {
-        "slug": "img-5354",
-        "title": "IMG 5354",
-        "image": "art-uploads/moods/IMG_5354.jpg",
-        "caption": ""
-      },
-      {
-        "slug": "img-4305",
-        "title": "IMG 4305",
-        "image": "art-uploads/moods/IMG_4305.jpg",
-        "caption": ""
-      },
-      {
         "slug": "img-4559",
         "title": "IMG 4559",
         "image": "art-uploads/moods/IMG_4559.jpg",
+        "caption": ""
+      },
+      {
+        "slug": "img-4562",
+        "title": "IMG 4562",
+        "image": "art-uploads/moods/IMG_4562.jpg",
+        "caption": ""
+      },
+      {
+        "slug": "img-4628",
+        "title": "IMG 4628",
+        "image": "art-uploads/moods/IMG_4628.jpg",
+        "caption": ""
+      },
+      {
+        "slug": "img-5354",
+        "title": "IMG 5354",
+        "image": "art-uploads/moods/IMG_5354.jpg",
         "caption": ""
       },
       {
@@ -62,12 +62,6 @@ window.ART = {
   "abstract": {
     "title": "Abstract",
     "items": [
-      {
-        "slug": "img-5952",
-        "title": "IMG 5952",
-        "image": "art-uploads/abstract/IMG_5952.jpg",
-        "caption": ""
-      },
       {
         "slug": "bb66c903-4765-440c-a8c1-5a2a91f668b6",
         "title": "BB66C903 4765 440C A8C1 5A2A91F668B6",
@@ -123,6 +117,12 @@ window.ART = {
         "caption": ""
       },
       {
+        "slug": "img-5952",
+        "title": "IMG 5952",
+        "image": "art-uploads/abstract/IMG_5952.jpg",
+        "caption": ""
+      },
+      {
         "slug": "img-5968",
         "title": "IMG 5968",
         "image": "art-uploads/abstract/IMG_5968.jpg",
@@ -164,12 +164,6 @@ window.ART = {
     "title": "People",
     "items": [
       {
-        "slug": "img-5349",
-        "title": "IMG 5349",
-        "image": "art-uploads/people/IMG_5349.jpg",
-        "caption": ""
-      },
-      {
         "slug": "bb66c903-4765-440c-a8c1-5a2a91f668b6",
         "title": "BB66C903 4765 440C A8C1 5A2A91F668B6",
         "image": "art-uploads/people/BB66C903-4765-440C-A8C1-5A2A91F668B6.jpg",
@@ -179,6 +173,12 @@ window.ART = {
         "slug": "img-1921",
         "title": "IMG 1921",
         "image": "art-uploads/people/IMG_1921.jpg",
+        "caption": ""
+      },
+      {
+        "slug": "img-1922",
+        "title": "IMG 1922",
+        "image": "art-uploads/people/IMG_1922.jpg",
         "caption": ""
       },
       {
@@ -194,21 +194,21 @@ window.ART = {
         "caption": ""
       },
       {
-        "slug": "img-5531",
-        "title": "IMG 5531",
-        "image": "art-uploads/people/IMG_5531.jpg",
-        "caption": ""
-      },
-      {
-        "slug": "img-1922",
-        "title": "IMG 1922",
-        "image": "art-uploads/people/IMG_1922.jpg",
-        "caption": ""
-      },
-      {
         "slug": "img-4917",
         "title": "IMG 4917",
         "image": "art-uploads/people/IMG_4917.jpg",
+        "caption": ""
+      },
+      {
+        "slug": "img-5349",
+        "title": "IMG 5349",
+        "image": "art-uploads/people/IMG_5349.jpg",
+        "caption": ""
+      },
+      {
+        "slug": "img-5531",
+        "title": "IMG 5531",
+        "image": "art-uploads/people/IMG_5531.jpg",
         "caption": ""
       }
     ]
