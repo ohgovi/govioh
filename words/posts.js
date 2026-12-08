@@ -6,16 +6,6 @@ window.POSTS = [
     "date": "1 December 2026"
   },
   {
-    "slug": "the-first-beer",
-    "title": "The First Beer",
-    "date": "1 December 2026"
-  },
-  {
-    "slug": "the-smog",
-    "title": "The Smog",
-    "date": "1 December 2026"
-  },
-  {
     "slug": "the-coconut",
     "title": "The Coconut",
     "date": "1 December 2026"
