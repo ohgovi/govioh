@@ -380,7 +380,44 @@ window.ART = {
   },
   "ai-abstract": {
     "title": "Abstract",
-    "items": [],
+    "items": [
+      {
+        "slug": "dall-e-2022-07-01-17-12-07-an-abstract-painting-of-a-calico-cat-drinking-hot-chocolate-in-the-rain-on-a-sofa",
+        "title": "DALL·E 2022 07 01 17.12.07   An abstract painting of a calico cat drinking hot chocolate in the rain on a sofa",
+        "image": "art-uploads/ai/abstract/DALL%C2%B7E%202022-07-01%2017.12.07%20-%20An%20abstract%20painting%20of%20a%20calico%20cat%20drinking%20hot%20chocolate%20in%20the%20rain%20on%20a%20sofa.png",
+        "caption": ""
+      },
+      {
+        "slug": "dall-e-2022-07-01-17-44-17-still-life-oil-painting-of-single-mango-tree-on-a-farm",
+        "title": "DALL·E 2022 07 01 17.44.17   still life oil painting of single mango tree on a farm",
+        "image": "art-uploads/ai/abstract/DALL%C2%B7E%202022-07-01%2017.44.17%20-%20still%20life%20oil%20painting%20of%20single%20mango%20tree%20on%20a%20farm.png",
+        "caption": ""
+      },
+      {
+        "slug": "dall-e-2022-07-03-23-40-49-memories-of-a-previous-lifetime-painting-in-ink",
+        "title": "DALL·E 2022 07 03 23.40.49   memories of a previous lifetime  painting in ink",
+        "image": "art-uploads/ai/abstract/DALL%C2%B7E%202022-07-03%2023.40.49%20-%20memories%20of%20a%20previous%20lifetime%20%20painting%20in%20ink.png",
+        "caption": ""
+      },
+      {
+        "slug": "dall-e-2022-07-03-23-42-33-five-million-leaves-falling-from-the-black-sky",
+        "title": "DALL·E 2022 07 03 23.42.33   five million leaves falling from the black sky",
+        "image": "art-uploads/ai/abstract/DALL%C2%B7E%202022-07-03%2023.42.33%20-%20five%20million%20leaves%20falling%20from%20the%20black%20sky.png",
+        "caption": ""
+      },
+      {
+        "slug": "dall-e-2022-07-09-12-55-23-oil-pastel-of-white-ceiling-fan-on-a-summer-afternoon-with-shadows-of-trees",
+        "title": "DALL·E 2022 07 09 12.55.23   oil pastel of white ceiling fan on a summer afternoon with shadows of trees",
+        "image": "art-uploads/ai/abstract/DALL%C2%B7E%202022-07-09%2012.55.23%20-%20oil%20pastel%20of%20white%20ceiling%20fan%20on%20a%20summer%20afternoon%20with%20shadows%20of%20trees%20.png",
+        "caption": ""
+      },
+      {
+        "slug": "dall-e-2023-04-19-11-31-02",
+        "title": "DALL·E 2023 04 19 11.31.02",
+        "image": "art-uploads/ai/abstract/DALL%C2%B7E%202023-04-19%2011.31.02.png",
+        "caption": ""
+      }
+    ],
     "parent": "ai"
   },
   "ai-experiments": {
