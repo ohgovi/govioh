@@ -63,6 +63,42 @@ window.ART = {
     "title": "Abstract",
     "items": [
       {
+        "slug": "ohgovi-a-bird-flying-in-a-beautiful-green-forest-a-man-sitting-5d1499d7-bc2e-4b8a-ac2f-8e8ff05f0c2f",
+        "title": "ohgovi a bird flying in a beautiful green forest a man sitting 5d1499d7 bc2e 4b8a ac2f 8e8ff05f0c2f",
+        "image": "art-uploads/abstract/ohgovi_a_bird_flying_in_a_beautiful_green_forest_a_man_sitting__5d1499d7-bc2e-4b8a-ac2f-8e8ff05f0c2f.png",
+        "caption": ""
+      },
+      {
+        "slug": "ohgovi-edge-of-thought-universe-and-language-river-accretion-di-e4d3d8c5-f8eb-4dde-a2a7-141d5a088387",
+        "title": "ohgovi edge of thought universe and language river accretion di e4d3d8c5 f8eb 4dde a2a7 141d5a088387",
+        "image": "art-uploads/abstract/ohgovi_edge_of_thought_universe_and_language_river_accretion_di_e4d3d8c5-f8eb-4dde-a2a7-141d5a088387.png",
+        "caption": ""
+      },
+      {
+        "slug": "ohgovi-fifteen-open-and-closed-doors-floating-in-space-surreal-98719fb8-0bb2-4701-828f-7249aa2cc9e9",
+        "title": "ohgovi fifteen open and closed doors floating in space surreal 98719fb8 0bb2 4701 828f 7249aa2cc9e9",
+        "image": "art-uploads/abstract/ohgovi_fifteen_open_and_closed_doors_floating_in_space_surreal__98719fb8-0bb2-4701-828f-7249aa2cc9e9.png",
+        "caption": ""
+      },
+      {
+        "slug": "ohgovi-making-sense-of-jibberish-3d-cube-art-isometric-projecti-d55fc8b7-48bb-4bad-a11c-f65a2062d444",
+        "title": "ohgovi making sense of jibberish 3D cube art isometric projecti d55fc8b7 48bb 4bad a11c f65a2062d444",
+        "image": "art-uploads/abstract/ohgovi_making_sense_of_jibberish_3D_cube_art_isometric_projecti_d55fc8b7-48bb-4bad-a11c-f65a2062d444.png",
+        "caption": ""
+      },
+      {
+        "slug": "ohgovi-none-66d33035-c942-4722-b82f-10f7acb4cc1c",
+        "title": "ohgovi None 66d33035 c942 4722 b82f 10f7acb4cc1c",
+        "image": "art-uploads/abstract/ohgovi_None_66d33035-c942-4722-b82f-10f7acb4cc1c.png",
+        "caption": ""
+      },
+      {
+        "slug": "ohgovi-translucent-browser-windows-shooting-into-infinity-brows-ae2198f2-152e-4845-b77c-0a05de401bed",
+        "title": "ohgovi translucent browser windows shooting into infinity brows ae2198f2 152e 4845 b77c 0a05de401bed",
+        "image": "art-uploads/abstract/ohgovi_translucent_browser_windows_shooting_into_infinity_brows_ae2198f2-152e-4845-b77c-0a05de401bed.png",
+        "caption": ""
+      },
+      {
         "slug": "bb66c903-4765-440c-a8c1-5a2a91f668b6",
         "title": "BB66C903 4765 440C A8C1 5A2A91F668B6",
         "image": "art-uploads/abstract/BB66C903-4765-440C-A8C1-5A2A91F668B6.jpg",
