@@ -375,7 +375,26 @@ window.ART = {
   },
   "ai-vehicles": {
     "title": "Vehicles",
-    "items": [],
+    "items": [
+      {
+        "slug": "car-1-1",
+        "title": "Car 1 1",
+        "image": "art-uploads/ai/vehicles/Car%201_1.jpg",
+        "caption": ""
+      },
+      {
+        "slug": "govi-luxury-electric-urban-performance-hatchback-designed-by-ma-2e6a3805-0d30-43a8-acf6-e07f4e367305",
+        "title": "Govi Luxury electric urban performance hatchback designed by Ma 2e6a3805 0d30 43a8 acf6 e07f4e367305",
+        "image": "art-uploads/ai/vehicles/Govi_Luxury_electric_urban_performance_hatchback_designed_by_Ma_2e6a3805-0d30-43a8-acf6-e07f4e367305.png",
+        "caption": ""
+      },
+      {
+        "slug": "govi-medium-sized-luxury-electric-urban-performance-hatchback-c-96da5f53-2562-472d-825f-36e8120b3f03",
+        "title": "Govi Medium sized luxury electric urban performance hatchback c 96da5f53 2562 472d 825f 36e8120b3f03",
+        "image": "art-uploads/ai/vehicles/Govi_Medium-sized_luxury_electric_urban_performance_hatchback_c_96da5f53-2562-472d-825f-36e8120b3f03.png",
+        "caption": ""
+      }
+    ],
     "parent": "ai"
   },
   "ai-abstract": {
