@@ -23,7 +23,10 @@ ART_CATS = {"moods": "Moods", "abstract": "Abstract", "people": "People", "misce
 AI_SECTIONS = {"ai-cubes": ("Cubes", "ai/cubes"), "ai-vehicles": ("Vehicles", "ai/vehicles"),
                "ai-abstract": ("Abstract", "ai/abstract"),                "ai-design": ("Design", "ai/design"),
                "ai-experiments-vizag-gateways": ("Vizag Gateways", "ai/experiments/vizag-gateways"),
-               "ai-experiments-food-landscapes": ("Food Landscapes", "ai/experiments/food-landscapes")}
+               "ai-experiments-food-landscapes": ("Food Landscapes", "ai/experiments/food-landscapes"),
+               # "Other" = everything else in art-uploads/ai/experiments/ (loose images, any other folder)
+               "ai-experiments-other": ("Other", "ai/experiments")}
+EXPERIMENT_SUBFOLDERS = {"vizag-gateways", "food-landscapes"}
 # Pages between AI and the section, for breadcrumbs: key prefix -> (title, page)
 AI_GROUPS = {"ai-experiments-": ("Experiments", "ai-experiments.html")}
 MUSIC_CATS = {"english": "English", "other": "Other", "without-words": "Without words"}
@@ -319,7 +322,8 @@ def build_art():
         folder.mkdir(parents=True, exist_ok=True)
         images = [p for p in folder.rglob("*")
                   if p.is_file() and p.suffix.lower() in IMAGES
-                  and not any(part.startswith((".", "__")) for part in p.relative_to(folder).parts)]
+                  and not any(part.startswith((".", "__")) for part in p.relative_to(folder).parts)
+                  and not (cat == "ai-experiments-other" and p.relative_to(folder).parts[0] in EXPERIMENT_SUBFOLDERS)]
         pieces, used = [], set()
         for img in sorted(images, key=lambda p: p.relative_to(folder).as_posix().lower()):
             rel = img.relative_to(folder)
@@ -360,16 +364,6 @@ def build_art():
                 problems.append((p.relative_to(ROOT).as_posix(), "it is not inside a section folder (cubes, vehicles, abstract, experiments, design), so it is not shown: move it into one"))
             elif p.is_dir() and p.name not in known:
                 problems.append((p.relative_to(ROOT).as_posix() + "/", "this is not a section folder (use cubes, vehicles, abstract, experiments or design), so it is not shown"))
-    exp_root = ai_root / "experiments"
-    if exp_root.is_dir():
-        sub = {pathlib.Path(f).name for _, f in AI_SECTIONS.values() if f.startswith("ai/experiments/")}
-        for p in sorted(exp_root.iterdir()):
-            if p.name.startswith((".", "__")):
-                continue
-            if p.is_file() and p.suffix.lower() in IMAGES:
-                problems.append((p.relative_to(ROOT).as_posix(), "it is not inside a section folder (vizag-gateways, food-landscapes), so it is not shown: move it into one"))
-            elif p.is_dir() and p.name not in sub:
-                problems.append((p.relative_to(ROOT).as_posix() + "/", "this is not a section folder (use vizag-gateways or food-landscapes), so it is not shown"))
     write_js("art.js", "ART", out)
     report = [f"Art check: {total} image(s) are on the site."]
     if problems:

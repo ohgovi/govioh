@@ -1,2 +1,2 @@
-Upload your experiments art here: single images, or one folder per piece.
-See ../../README.md for how it works. You can delete this file once you have uploaded art.
+Loose images here (and any other folder) show up under Experiments > Other.
+For the other two sections use the vizag-gateways and food-landscapes folders.
