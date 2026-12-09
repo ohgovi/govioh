@@ -635,6 +635,18 @@ window.ART = {
     "title": "Design",
     "items": [
       {
+        "slug": "65c82aae-f1c3-4467-98ad-850aba4caf15-1-102-o",
+        "title": "65C82AAE F1C3 4467 98AD 850ABA4CAF15 1 102 o",
+        "image": "art-uploads/ai/design/65C82AAE-F1C3-4467-98AD-850ABA4CAF15_1_102_o.jpeg",
+        "caption": ""
+      },
+      {
+        "slug": "e81f82c0-c096-4534-9016-530c11390ecc-1-102-o",
+        "title": "E81F82C0 C096 4534 9016 530C11390ECC 1 102 o",
+        "image": "art-uploads/ai/design/E81F82C0-C096-4534-9016-530C11390ECC_1_102_o.jpeg",
+        "caption": ""
+      },
+      {
         "slug": "govi-photorealistic-rendering-of-a-12-meter-long-living-room-ov-bc9dabff-23eb-4553-96ff-ac63a2a70708",
         "title": "Govi photorealistic rendering of a 12 meter long living room ov bc9dabff 23eb 4553 96ff ac63a2a70708",
         "image": "art-uploads/ai/design/Govi_photorealistic_rendering_of_a_12-meter-long_living_room_ov_bc9dabff-23eb-4553-96ff-ac63a2a70708.png",
