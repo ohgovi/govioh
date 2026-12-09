@@ -21,8 +21,11 @@ HEIC_BRANDS = {b"heic", b"heix", b"hevc", b"hevx", b"heim", b"heis", b"hevm", b"
 ART_CATS = {"moods": "Moods", "abstract": "Abstract", "people": "People", "miscellaneous": "Miscellaneous"}
 # Sections inside Art > AI: key -> (title, folder under art-uploads/)
 AI_SECTIONS = {"ai-cubes": ("Cubes", "ai/cubes"), "ai-vehicles": ("Vehicles", "ai/vehicles"),
-               "ai-abstract": ("Abstract", "ai/abstract"), "ai-experiments": ("Experiments", "ai/experiments"),
-               "ai-design": ("Design", "ai/design")}
+               "ai-abstract": ("Abstract", "ai/abstract"),                "ai-design": ("Design", "ai/design"),
+               "ai-experiments-vizag-gateways": ("Vizag Gateways", "ai/experiments/vizag-gateways"),
+               "ai-experiments-food-landscapes": ("Food Landscapes", "ai/experiments/food-landscapes")}
+# Pages between AI and the section, for breadcrumbs: key prefix -> (title, page)
+AI_GROUPS = {"ai-experiments-": ("Experiments", "ai-experiments.html")}
 MUSIC_CATS = {"english": "English", "other": "Other", "without-words": "Without words"}
 VIDEO_CATS = {"existentialism": "Existentialism", "italian": "Italian"}
 FORMATS = ["%d %B %Y", "%d %b %Y", "%B %d %Y", "%B %d, %Y", "%b %d, %Y", "%Y-%m-%d", "%d/%m/%Y", "%d-%m-%Y", "%d.%m.%Y"]
@@ -343,9 +346,12 @@ def build_art():
         out[cat] = {"title": cat_title, "items": pieces}
         if parent:
             out[cat]["parent"] = parent
+            trail = [["AI", "ai.html"]]
+            trail += [list(v) for k, v in AI_GROUPS.items() if cat.startswith(k)]
+            out[cat]["trail"] = trail
         total += len(pieces)
     ai_root = ROOT / "art-uploads" / "ai"
-    known = {pathlib.Path(f).name for _, f in AI_SECTIONS.values()}
+    known = {pathlib.Path(f).parts[1] for _, f in AI_SECTIONS.values()} | {"experiments"}
     if ai_root.is_dir():
         for p in sorted(ai_root.iterdir()):
             if p.name.startswith((".", "__")):
@@ -354,6 +360,16 @@ def build_art():
                 problems.append((p.relative_to(ROOT).as_posix(), "it is not inside a section folder (cubes, vehicles, abstract, experiments, design), so it is not shown: move it into one"))
             elif p.is_dir() and p.name not in known:
                 problems.append((p.relative_to(ROOT).as_posix() + "/", "this is not a section folder (use cubes, vehicles, abstract, experiments or design), so it is not shown"))
+    exp_root = ai_root / "experiments"
+    if exp_root.is_dir():
+        sub = {pathlib.Path(f).name for _, f in AI_SECTIONS.values() if f.startswith("ai/experiments/")}
+        for p in sorted(exp_root.iterdir()):
+            if p.name.startswith((".", "__")):
+                continue
+            if p.is_file() and p.suffix.lower() in IMAGES:
+                problems.append((p.relative_to(ROOT).as_posix(), "it is not inside a section folder (vizag-gateways, food-landscapes), so it is not shown: move it into one"))
+            elif p.is_dir() and p.name not in sub:
+                problems.append((p.relative_to(ROOT).as_posix() + "/", "this is not a section folder (use vizag-gateways or food-landscapes), so it is not shown"))
     write_js("art.js", "ART", out)
     report = [f"Art check: {total} image(s) are on the site."]
     if problems:

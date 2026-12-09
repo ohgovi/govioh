@@ -138,7 +138,7 @@
     document.body.setAttribute("data-leaf", "a-" + cat + "-" + it.slug);
     document.title = it.title + " \u00b7 " + catTitle + " \u00b7 Govi Oh";
     var trail = [["Art", "art.html"]];
-    if (ART[cat].parent) trail.push([ART[ART[cat].parent] ? ART[ART[cat].parent].title : "AI", ART[cat].parent + ".html"]);
+    (ART[cat].trail || []).forEach(function (t) { trail.push(t); });
     trail.push([catTitle, cat + ".html"]);
     trail.forEach(function (t) {
       crumbs.appendChild(document.createTextNode(" / "));
