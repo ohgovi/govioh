@@ -657,7 +657,86 @@ window.ART = {
   },
   "ai-experiments-vizag-gateways": {
     "title": "Vizag Gateways",
-    "items": [],
+    "items": [
+      {
+        "slug": "img-0194",
+        "title": "IMG 0194",
+        "image": "art-uploads/ai/experiments/vizag-gateways/IMG_0194.jpeg",
+        "caption": ""
+      },
+      {
+        "slug": "ohgovi-art-installation-made-of-stone-and-glass-depicting-a-mon-c6785d28-fe36-433f-82a8-69886bcab462",
+        "title": "ohgovi art installation made of stone and glass depicting a mon c6785d28 fe36 433f 82a8 69886bcab462",
+        "image": "art-uploads/ai/experiments/vizag-gateways/ohgovi_art_installation_made_of_stone_and_glass_depicting_a_mon_c6785d28-fe36-433f-82a8-69886bcab462.png",
+        "caption": ""
+      },
+      {
+        "slug": "ohgovi-art-installation-on-vizag-beach-made-of-stone-and-glass-32f0bdac-3cdf-4edf-899f-5d1ea9a5ad92",
+        "title": "ohgovi art installation on Vizag beach made of stone and glass 32f0bdac 3cdf 4edf 899f 5d1ea9a5ad92",
+        "image": "art-uploads/ai/experiments/vizag-gateways/ohgovi_art_installation_on_Vizag_beach_made_of_stone_and_glass__32f0bdac-3cdf-4edf-899f-5d1ea9a5ad92.png",
+        "caption": ""
+      },
+      {
+        "slug": "ohgovi-art-installation-on-vizag-beach-made-of-stone-and-glass-3bc16600-5bd2-44fc-a62d-6c86e36b11ef",
+        "title": "ohgovi art installation on Vizag beach made of stone and glass 3bc16600 5bd2 44fc a62d 6c86e36b11ef",
+        "image": "art-uploads/ai/experiments/vizag-gateways/ohgovi_art_installation_on_Vizag_beach_made_of_stone_and_glass__3bc16600-5bd2-44fc-a62d-6c86e36b11ef.png",
+        "caption": ""
+      },
+      {
+        "slug": "ohgovi-landscape-photo-of-a-cubic-art-installation-made-in-glas-d50a4397-9cbb-494b-8be0-32963b0489a0",
+        "title": "ohgovi landscape photo of a cubic art installation made in glas d50a4397 9cbb 494b 8be0 32963b0489a0",
+        "image": "art-uploads/ai/experiments/vizag-gateways/ohgovi_landscape_photo_of_a_cubic_art_installation_made_in_glas_d50a4397-9cbb-494b-8be0-32963b0489a0.webp",
+        "caption": ""
+      },
+      {
+        "slug": "ohgovi-matte-texture-black-slate-covered-in-lichen-illuminated-33ea3ca8-8ce3-4960-a10c-f5c8d3613ee8",
+        "title": "ohgovi matte texture black slate covered in lichen illuminated 33ea3ca8 8ce3 4960 a10c f5c8d3613ee8",
+        "image": "art-uploads/ai/experiments/vizag-gateways/ohgovi_matte_texture_black_slate_covered_in_lichen_illuminated__33ea3ca8-8ce3-4960-a10c-f5c8d3613ee8.png",
+        "caption": ""
+      },
+      {
+        "slug": "ohgovi-none-48225ed6-4837-42d8-8e47-aaf51dc242ee",
+        "title": "ohgovi None 48225ed6 4837 42d8 8e47 aaf51dc242ee",
+        "image": "art-uploads/ai/experiments/vizag-gateways/ohgovi_None_48225ed6-4837-42d8-8e47-aaf51dc242ee.png",
+        "caption": ""
+      },
+      {
+        "slug": "ohgovi-none-4879d2c9-d9c9-40f0-b857-6c92f6341078",
+        "title": "ohgovi None 4879d2c9 d9c9 40f0 b857 6c92f6341078",
+        "image": "art-uploads/ai/experiments/vizag-gateways/ohgovi_None_4879d2c9-d9c9-40f0-b857-6c92f6341078.png",
+        "caption": ""
+      },
+      {
+        "slug": "ohgovi-none-f606a613-3d9e-494f-a570-e54e7c94df72",
+        "title": "ohgovi None f606a613 3d9e 494f a570 e54e7c94df72",
+        "image": "art-uploads/ai/experiments/vizag-gateways/ohgovi_None_f606a613-3d9e-494f-a570-e54e7c94df72.png",
+        "caption": ""
+      },
+      {
+        "slug": "ohgovi-realistic-photo-of-a-group-of-people-admiring-a-resin-sc-f6117067-9c46-437f-81c0-ea5b271b40e4",
+        "title": "ohgovi realistic photo of a group of people admiring a resin sc f6117067 9c46 437f 81c0 ea5b271b40e4",
+        "image": "art-uploads/ai/experiments/vizag-gateways/ohgovi_realistic_photo_of_a_group_of_people_admiring_a_resin_sc_f6117067-9c46-437f-81c0-ea5b271b40e4.webp",
+        "caption": ""
+      },
+      {
+        "slug": "ohgovi-vintage-landscape-photo-of-a-cubic-art-installation-on-a-e7249726-af11-476f-8e63-d76252e8bf2c",
+        "title": "ohgovi vintage landscape photo of a cubic art installation on a e7249726 af11 476f 8e63 d76252e8bf2c",
+        "image": "art-uploads/ai/experiments/vizag-gateways/ohgovi_vintage_landscape_photo_of_a_cubic_art_installation_on_a_e7249726-af11-476f-8e63-d76252e8bf2c.webp",
+        "caption": ""
+      },
+      {
+        "slug": "ohgovi-vintage-landscape-photo-of-an-art-installation-on-a-beac-40bfad1a-b670-473e-b759-80513b5247bb",
+        "title": "ohgovi vintage landscape photo of an art installation on a beac 40bfad1a b670 473e b759 80513b5247bb",
+        "image": "art-uploads/ai/experiments/vizag-gateways/ohgovi_vintage_landscape_photo_of_an_art_installation_on_a_beac_40bfad1a-b670-473e-b759-80513b5247bb.png",
+        "caption": ""
+      },
+      {
+        "slug": "ohgovi-vintage-landscape-photo-of-an-art-installation-on-a-beac-a86f4151-ef08-4dab-a2ea-88a360a88fb8",
+        "title": "ohgovi vintage landscape photo of an art installation on a beac a86f4151 ef08 4dab a2ea 88a360a88fb8",
+        "image": "art-uploads/ai/experiments/vizag-gateways/ohgovi_vintage_landscape_photo_of_an_art_installation_on_a_beac_a86f4151-ef08-4dab-a2ea-88a360a88fb8.png",
+        "caption": ""
+      }
+    ],
     "parent": "ai",
     "trail": [
       [
