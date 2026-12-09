@@ -219,43 +219,6 @@ window.ART = {
   },
   "ai": {
     "title": "AI",
-    "items": [
-      {
-        "slug": "img-9765",
-        "title": "IMG 9765",
-        "image": "art-uploads/ai/IMG_9765.jpeg",
-        "caption": ""
-      },
-      {
-        "slug": "img-9766",
-        "title": "IMG 9766",
-        "image": "art-uploads/ai/IMG_9766.jpeg",
-        "caption": ""
-      },
-      {
-        "slug": "img-9771",
-        "title": "IMG 9771",
-        "image": "art-uploads/ai/IMG_9771.jpeg",
-        "caption": ""
-      },
-      {
-        "slug": "img-9841",
-        "title": "IMG 9841",
-        "image": "art-uploads/ai/IMG_9841.jpeg",
-        "caption": ""
-      },
-      {
-        "slug": "img-9842",
-        "title": "IMG 9842",
-        "image": "art-uploads/ai/IMG_9842.jpeg",
-        "caption": ""
-      },
-      {
-        "slug": "img-9871",
-        "title": "IMG 9871",
-        "image": "art-uploads/ai/IMG_9871.jpeg",
-        "caption": ""
-      }
-    ]
+    "items": []
   }
 };
