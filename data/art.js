@@ -422,7 +422,56 @@ window.ART = {
   },
   "ai-experiments": {
     "title": "Experiments",
-    "items": [],
+    "items": [
+      {
+        "slug": "dall-e-2022-07-03-23-50-40-indian-young-man-driving-to-work-at-6-am-in-a-black-hatchback-while-it-thunders-nordic-painting",
+        "title": "DALL·E 2022 07 03 23.50.40   indian young man driving to work at 6 am in a black hatchback while it thunders, nordic painting",
+        "image": "art-uploads/ai/experiments/DALL%C2%B7E%202022-07-03%2023.50.40%20-%20indian%20young%20man%20driving%20to%20work%20at%206%20am%20in%20a%20black%20hatchback%20while%20it%20thunders%2C%20nordic%20painting.png",
+        "caption": ""
+      },
+      {
+        "slug": "dall-e-2022-07-04-23-39-19-four-brown-boys-hanging-on-a-balcony-on-a-rainy-night-with-warm-light-and-rum-impressionist-painting",
+        "title": "DALL·E 2022 07 04 23.39.19   four brown boys hanging on a balcony on a rainy night with warm light and rum, impressionist painting",
+        "image": "art-uploads/ai/experiments/DALL%C2%B7E%202022-07-04%2023.39.19%20-%20four%20brown%20boys%20hanging%20on%20a%20balcony%20on%20a%20rainy%20night%20with%20warm%20light%20and%20rum%2C%20impressionist%20painting.png",
+        "caption": ""
+      },
+      {
+        "slug": "dall-e-2022-07-04-23-50-12-apartment-in-south-of-france-overlooking-the-sea-with-wooden-floors-and-warm-furniture-1990s-photo",
+        "title": "DALL·E 2022 07 04 23.50.12   apartment in south of france overlooking the sea with wooden floors and warm furniture, 1990s photo",
+        "image": "art-uploads/ai/experiments/DALL%C2%B7E%202022-07-04%2023.50.12%20-%20apartment%20in%20south%20of%20france%20overlooking%20the%20sea%20with%20wooden%20floors%20and%20warm%20furniture%2C%201990s%20photo.png",
+        "caption": ""
+      },
+      {
+        "slug": "dall-e-2022-07-04-23-58-45-easel-with-an-abstract-painting-on-a-warm-afternoon-in-an-old-white-apartment-with-trees-and-birds-photo",
+        "title": "DALL·E 2022 07 04 23.58.45   easel with an abstract painting on a warm afternoon in an old white apartment with trees and birds, photo",
+        "image": "art-uploads/ai/experiments/DALL%C2%B7E%202022-07-04%2023.58.45%20-%20easel%20with%20an%20abstract%20painting%20on%20a%20warm%20afternoon%20in%20an%20old%20white%20apartment%20with%20trees%20and%20birds%2C%20photo.png",
+        "caption": ""
+      },
+      {
+        "slug": "dall-e-2022-07-09-12-50-04-brown-man-sitting-on-a-cushion-on-the-floor-looking-at-his-phone-with-calico-cat-licking-itself-beside-him-and-open-pizza-box-on-the-floor-oil-painti",
+        "title": "DALL·E 2022 07 09 12.50.04   brown man sitting on a cushion on the floor looking at his phone with calico cat licking itself beside him and open pizza box on the floor, oil painti",
+        "image": "art-uploads/ai/experiments/DALL%C2%B7E%202022-07-09%2012.50.04%20-%20brown%20man%20sitting%20on%20a%20cushion%20on%20the%20floor%20looking%20at%20his%20phone%20with%20calico%20cat%20licking%20itself%20beside%20him%20and%20open%20pizza%20box%20on%20the%20floor%2C%20oil%20painti.png",
+        "caption": ""
+      },
+      {
+        "slug": "dall-e-2023-06-18-12-23-14-cubes-connecting-to-each-other-over-dimensions-in-the-style-of-abstract-paintings-using-palette-knives",
+        "title": "DALL·E 2023 06 18 12.23.14   cubes connecting to each other over dimensions, in the style of abstract paintings using palette knives",
+        "image": "art-uploads/ai/experiments/DALL%C2%B7E%202023-06-18%2012.23.14%20-%20cubes%20connecting%20to%20each%20other%20over%20dimensions%2C%20in%20the%20style%20of%20abstract%20paintings%20using%20palette%20knives.png",
+        "caption": ""
+      },
+      {
+        "slug": "dall-e-2023-06-18-13-07-14-thoughts-at-dusk-surrealist-geometric-painting",
+        "title": "DALL·E 2023 06 18 13.07.14   thoughts at dusk, surrealist geometric painting",
+        "image": "art-uploads/ai/experiments/DALL%C2%B7E%202023-06-18%2013.07.14%20-%20thoughts%20at%20dusk%2C%20surrealist%20geometric%20painting.png",
+        "caption": ""
+      },
+      {
+        "slug": "dall-e-2023-06-18-15-42-10-house-by-the-sea-mid-century-modern",
+        "title": "DALL·E 2023 06 18 15.42.10   house by the sea, mid century modern",
+        "image": "art-uploads/ai/experiments/DALL%C2%B7E%202023-06-18%2015.42.10%20-%20house%20by%20the%20sea%2C%20mid-century%20modern.png",
+        "caption": ""
+      }
+    ],
     "parent": "ai"
   },
   "ai-design": {
