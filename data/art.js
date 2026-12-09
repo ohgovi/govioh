@@ -525,7 +525,20 @@ window.ART = {
   },
   "ai-design": {
     "title": "Design",
-    "items": [],
+    "items": [
+      {
+        "slug": "govi-photorealistic-rendering-of-a-12-meter-long-living-room-ov-bc9dabff-23eb-4553-96ff-ac63a2a70708",
+        "title": "Govi photorealistic rendering of a 12 meter long living room ov bc9dabff 23eb 4553 96ff ac63a2a70708",
+        "image": "art-uploads/ai/design/Govi_photorealistic_rendering_of_a_12-meter-long_living_room_ov_bc9dabff-23eb-4553-96ff-ac63a2a70708.png",
+        "caption": ""
+      },
+      {
+        "slug": "govi-photorealistic-rendering-of-a-long-living-room-overlooking-b6aa46ad-46ba-462c-82f9-5a26bcbabc31",
+        "title": "Govi photorealistic rendering of a long living room overlooking b6aa46ad 46ba 462c 82f9 5a26bcbabc31",
+        "image": "art-uploads/ai/design/Govi_photorealistic_rendering_of_a_long_living_room_overlooking_b6aa46ad-46ba-462c-82f9-5a26bcbabc31.png",
+        "caption": ""
+      }
+    ],
     "parent": "ai"
   }
 };
