@@ -219,7 +219,158 @@ window.ART = {
   },
   "ai-cubes": {
     "title": "Cubes",
-    "items": [],
+    "items": [
+      {
+        "slug": "govi-art-nouveau-waves-in-a-glass-box-isometric-view-cf5ea686-bda2-4ed8-9a62-29110a120c56",
+        "title": "Govi art nouveau waves in a glass box isometric view cf5ea686 bda2 4ed8 9a62 29110a120c56",
+        "image": "art-uploads/ai/cubes/Govi_art_nouveau_waves_in_a_glass_box_isometric_view_cf5ea686-bda2-4ed8-9a62-29110a120c56.png",
+        "caption": ""
+      },
+      {
+        "slug": "govi-clear-glass-cube-59c4a594-ff40-4d13-aca7-671386220c97",
+        "title": "Govi clear glass cube 59c4a594 ff40 4d13 aca7 671386220c97",
+        "image": "art-uploads/ai/cubes/Govi_clear_glass_cube_59c4a594-ff40-4d13-aca7-671386220c97.png",
+        "caption": ""
+      },
+      {
+        "slug": "govi-delicately-cracked-glass-cube-rounded-edges-floating-in-th-c823c1bb-45a4-415b-a05d-8c2c942bb6a5",
+        "title": "Govi delicately cracked glass cube rounded edges floating in th c823c1bb 45a4 415b a05d 8c2c942bb6a5",
+        "image": "art-uploads/ai/cubes/Govi_delicately_cracked_glass_cube_rounded_edges_floating_in_th_c823c1bb-45a4-415b-a05d-8c2c942bb6a5.png",
+        "caption": ""
+      },
+      {
+        "slug": "govi-floating-3d-object-art-museum-piece-62b4f330-df12-4970-9eaf-d718aa9ad315",
+        "title": "Govi floating 3D object art museum piece 62b4f330 df12 4970 9eaf d718aa9ad315",
+        "image": "art-uploads/ai/cubes/Govi_floating_3D_object_art_museum_piece_62b4f330-df12-4970-9eaf-d718aa9ad315.png",
+        "caption": ""
+      },
+      {
+        "slug": "govi-hessonite-streams-spectrometer-projection-07d069bc-8681-4211-ab6c-8325e5e8fcfb",
+        "title": "Govi hessonite streams spectrometer projection 07d069bc 8681 4211 ab6c 8325e5e8fcfb",
+        "image": "art-uploads/ai/cubes/Govi_hessonite_streams_spectrometer_projection_07d069bc-8681-4211-ab6c-8325e5e8fcfb.png",
+        "caption": ""
+      },
+      {
+        "slug": "govi-intricate-glass-cubic-sculpture-25a70fe1-6f8b-4a86-a7a1-8971f2af759b",
+        "title": "Govi intricate glass cubic sculpture 25a70fe1 6f8b 4a86 a7a1 8971f2af759b",
+        "image": "art-uploads/ai/cubes/Govi_intricate_glass_cubic_sculpture_25a70fe1-6f8b-4a86-a7a1-8971f2af759b.png",
+        "caption": ""
+      },
+      {
+        "slug": "govi-light-in-a-cube-b69490fb-b413-430e-af59-5b0bb7aef724",
+        "title": "Govi light in a cube b69490fb b413 430e af59 5b0bb7aef724",
+        "image": "art-uploads/ai/cubes/Govi_light_in_a_cube_b69490fb-b413-430e-af59-5b0bb7aef724.png",
+        "caption": ""
+      },
+      {
+        "slug": "govi-nebula-in-a-glass-cube-spectrometer-projection-2d2b5740-99a7-41e8-83ed-d7ca9c0250c8",
+        "title": "Govi nebula in a glass cube spectrometer projection 2d2b5740 99a7 41e8 83ed d7ca9c0250c8",
+        "image": "art-uploads/ai/cubes/Govi_nebula_in_a_glass_cube_spectrometer_projection_2d2b5740-99a7-41e8-83ed-d7ca9c0250c8.png",
+        "caption": ""
+      },
+      {
+        "slug": "govi-nebula-in-a-glass-cube-spectrometer-projection-dff32b6c-80b6-4e72-90b0-b778e6c871f4",
+        "title": "Govi nebula in a glass cube spectrometer projection dff32b6c 80b6 4e72 90b0 b778e6c871f4",
+        "image": "art-uploads/ai/cubes/Govi_nebula_in_a_glass_cube_spectrometer_projection_dff32b6c-80b6-4e72-90b0-b778e6c871f4.png",
+        "caption": ""
+      },
+      {
+        "slug": "govi-neurodivergence-inside-a-cube-isometric-view-7cf347c3-bfb2-45bc-b1e9-1544c37d64ba",
+        "title": "Govi neurodivergence inside a cube isometric view 7cf347c3 bfb2 45bc b1e9 1544c37d64ba",
+        "image": "art-uploads/ai/cubes/Govi_neurodivergence_inside_a_cube_isometric_view_7cf347c3-bfb2-45bc-b1e9-1544c37d64ba.png",
+        "caption": ""
+      },
+      {
+        "slug": "govi-none-66ed1843-fbba-4ce7-a545-9fb35acdfce4",
+        "title": "Govi None 66ed1843 fbba 4ce7 a545 9fb35acdfce4",
+        "image": "art-uploads/ai/cubes/Govi_None_66ed1843-fbba-4ce7-a545-9fb35acdfce4.png",
+        "caption": ""
+      },
+      {
+        "slug": "govi-none-6ea2ada5-ff03-4cfa-a5ac-cd12b4432be9",
+        "title": "Govi None 6ea2ada5 ff03 4cfa a5ac cd12b4432be9",
+        "image": "art-uploads/ai/cubes/Govi_None_6ea2ada5-ff03-4cfa-a5ac-cd12b4432be9.png",
+        "caption": ""
+      },
+      {
+        "slug": "govi-none-7dc7b9d6-6c3d-4fc0-8799-03e4263ffdd8",
+        "title": "Govi None 7dc7b9d6 6c3d 4fc0 8799 03e4263ffdd8",
+        "image": "art-uploads/ai/cubes/Govi_None_7dc7b9d6-6c3d-4fc0-8799-03e4263ffdd8.png",
+        "caption": ""
+      },
+      {
+        "slug": "govi-none-7e7a2448-918a-49af-8751-147175690fda",
+        "title": "Govi None 7e7a2448 918a 49af 8751 147175690fda",
+        "image": "art-uploads/ai/cubes/Govi_None_7e7a2448-918a-49af-8751-147175690fda.png",
+        "caption": ""
+      },
+      {
+        "slug": "govi-none-88d811d5-0dbb-4097-859c-9a53a21fec8f",
+        "title": "Govi None 88d811d5 0dbb 4097 859c 9a53a21fec8f",
+        "image": "art-uploads/ai/cubes/Govi_None_88d811d5-0dbb-4097-859c-9a53a21fec8f.png",
+        "caption": ""
+      },
+      {
+        "slug": "govi-none-98635e7c-3d5e-4d86-a027-dfbaa09aac14",
+        "title": "Govi None 98635e7c 3d5e 4d86 a027 dfbaa09aac14",
+        "image": "art-uploads/ai/cubes/Govi_None_98635e7c-3d5e-4d86-a027-dfbaa09aac14.png",
+        "caption": ""
+      },
+      {
+        "slug": "govi-none-d351b896-59e7-416c-a070-27867c2f3924",
+        "title": "Govi None d351b896 59e7 416c a070 27867c2f3924",
+        "image": "art-uploads/ai/cubes/Govi_None_d351b896-59e7-416c-a070-27867c2f3924.png",
+        "caption": ""
+      },
+      {
+        "slug": "govi-none-e16440cf-1517-419a-80a1-76085a65d897",
+        "title": "Govi None e16440cf 1517 419a 80a1 76085a65d897",
+        "image": "art-uploads/ai/cubes/Govi_None_e16440cf-1517-419a-80a1-76085a65d897.png",
+        "caption": ""
+      },
+      {
+        "slug": "govi-none-f65234f8-582d-4441-91c6-28dee313fdb6",
+        "title": "Govi None f65234f8 582d 4441 91c6 28dee313fdb6",
+        "image": "art-uploads/ai/cubes/Govi_None_f65234f8-582d-4441-91c6-28dee313fdb6.png",
+        "caption": ""
+      },
+      {
+        "slug": "govi-patchy-scratched-glass-floating-in-the-air-44698058-4af9-4a21-bb2b-54ee946dacc1",
+        "title": "Govi patchy scratched glass floating in the air 44698058 4af9 4a21 bb2b 54ee946dacc1",
+        "image": "art-uploads/ai/cubes/Govi_patchy_scratched_glass_floating_in_the_air_44698058-4af9-4a21-bb2b-54ee946dacc1.png",
+        "caption": ""
+      },
+      {
+        "slug": "govi-show-and-tell-to-the-world-399ea14b-38d1-47f8-b3f0-75348acab72f",
+        "title": "Govi show and tell to the world 399ea14b 38d1 47f8 b3f0 75348acab72f",
+        "image": "art-uploads/ai/cubes/Govi_show_and_tell_to_the_world_399ea14b-38d1-47f8-b3f0-75348acab72f.png",
+        "caption": ""
+      },
+      {
+        "slug": "govi-show-and-tell-to-the-world-abcb047b-71d2-45c6-bfab-698d16bdc4d0",
+        "title": "Govi show and tell to the world abcb047b 71d2 45c6 bfab 698d16bdc4d0",
+        "image": "art-uploads/ai/cubes/Govi_show_and_tell_to_the_world_abcb047b-71d2-45c6-bfab-698d16bdc4d0.png",
+        "caption": ""
+      },
+      {
+        "slug": "govi-spectrometer-projection-83057ae4-a8ca-411e-a136-0a3c21f3c1d4",
+        "title": "Govi spectrometer projection 83057ae4 a8ca 411e a136 0a3c21f3c1d4",
+        "image": "art-uploads/ai/cubes/Govi_spectrometer_projection_83057ae4-a8ca-411e-a136-0a3c21f3c1d4.png",
+        "caption": ""
+      },
+      {
+        "slug": "govi-spectrometer-projection-inside-the-cube-wisps-b3fe4a12-4eb6-4723-96a5-5d4d70d5c0f6",
+        "title": "Govi spectrometer projection inside the cube wisps b3fe4a12 4eb6 4723 96a5 5d4d70d5c0f6",
+        "image": "art-uploads/ai/cubes/Govi_spectrometer_projection_inside_the_cube_wisps_b3fe4a12-4eb6-4723-96a5-5d4d70d5c0f6.png",
+        "caption": ""
+      },
+      {
+        "slug": "govi-tiny-person-standing-next-to-a-big-glass-cube-isometric-vi-4471ce12-3403-4fb1-a44f-a8454e4337d5",
+        "title": "Govi tiny person standing next to a big glass cube isometric vi 4471ce12 3403 4fb1 a44f a8454e4337d5",
+        "image": "art-uploads/ai/cubes/Govi_tiny_person_standing_next_to_a_big_glass_cube_isometric_vi_4471ce12-3403-4fb1-a44f-a8454e4337d5.png",
+        "caption": ""
+      }
+    ],
     "parent": "ai"
   },
   "ai-vehicles": {
