@@ -76,8 +76,9 @@
   if (art) {
     // "Show all" page (data-cat="all"): every piece from every category, in a new random order each visit
     var pieces = [];
-    if (catId === "all") {
+    if (catId === "all" || catId === "all-ai") {
       Object.keys(ART).forEach(function (c) {
+        if (catId === "all-ai" && ART[c].parent !== "ai") return;
         itemsOf(ART, c).forEach(function (it) { pieces.push({ cat: c, it: it }); });
       });
       for (var k = pieces.length - 1; k > 0; k--) {
@@ -136,7 +137,10 @@
     var catTitle = ART[cat].title;
     document.body.setAttribute("data-leaf", "a-" + cat + "-" + it.slug);
     document.title = it.title + " \u00b7 " + catTitle + " \u00b7 Govi Oh";
-    [["Art", "art.html"], [catTitle, cat + ".html"]].forEach(function (t) {
+    var trail = [["Art", "art.html"]];
+    if (ART[cat].parent) trail.push([ART[ART[cat].parent] ? ART[ART[cat].parent].title : "AI", ART[cat].parent + ".html"]);
+    trail.push([catTitle, cat + ".html"]);
+    trail.forEach(function (t) {
       crumbs.appendChild(document.createTextNode(" / "));
       crumbs.appendChild(link(t[1], t[0]));
     });

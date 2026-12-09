@@ -1,6 +1,6 @@
 # Art upload folder
 
-There is one folder per art page: `moods`, `abstract`, `people`, `miscellaneous`.
+There is one folder per art page: `moods`, `abstract`, `people`, `miscellaneous`, and `ai` (which holds five section folders: `ai/cubes`, `ai/vehicles`, `ai/abstract`, `ai/experiments`, `ai/design`).
 Every image anywhere inside a category folder becomes a piece, so you can upload single images **or whole folders**.
 
 ## Ways to add art (open the category folder on GitHub, then **Add file > Upload files**)

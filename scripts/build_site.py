@@ -18,7 +18,11 @@ DATA = ROOT / "data"
 WORDS = ROOT / "words"
 IMAGES = {".jpg", ".jpeg", ".png", ".webp", ".gif", ".svg", ".avif"}
 HEIC_BRANDS = {b"heic", b"heix", b"hevc", b"hevx", b"heim", b"heis", b"hevm", b"hevs", b"mif1", b"msf1"}
-ART_CATS = {"moods": "Moods", "abstract": "Abstract", "people": "People", "miscellaneous": "Miscellaneous", "ai": "AI"}
+ART_CATS = {"moods": "Moods", "abstract": "Abstract", "people": "People", "miscellaneous": "Miscellaneous"}
+# Sections inside Art > AI: key -> (title, folder under art-uploads/)
+AI_SECTIONS = {"ai-cubes": ("Cubes", "ai/cubes"), "ai-vehicles": ("Vehicles", "ai/vehicles"),
+               "ai-abstract": ("Abstract", "ai/abstract"), "ai-experiments": ("Experiments", "ai/experiments"),
+               "ai-design": ("Design", "ai/design")}
 MUSIC_CATS = {"english": "English", "other": "Other", "without-words": "Without words"}
 VIDEO_CATS = {"existentialism": "Existentialism", "italian": "Italian"}
 FORMATS = ["%d %B %Y", "%d %b %Y", "%B %d %Y", "%B %d, %Y", "%b %d, %Y", "%Y-%m-%d", "%d/%m/%Y", "%d-%m-%Y", "%d.%m.%Y"]
@@ -305,8 +309,10 @@ def build_art():
     No text: the folder name (single image in a folder) or the file name is the title.
     """
     out, total, problems = {}, 0, []
-    for cat, cat_title in ART_CATS.items():
-        folder = ROOT / "art-uploads" / cat
+    cats = {c: (t, c, None) for c, t in ART_CATS.items()}
+    cats.update({c: (t, f, "ai") for c, (t, f) in AI_SECTIONS.items()})
+    for cat, (cat_title, subfolder, parent) in cats.items():
+        folder = ROOT / "art-uploads" / subfolder
         folder.mkdir(parents=True, exist_ok=True)
         images = [p for p in folder.rglob("*")
                   if p.is_file() and p.suffix.lower() in IMAGES
@@ -335,7 +341,19 @@ def build_art():
                            "_sort": (-when.timestamp(), rel.as_posix().lower())})
         pieces.sort(key=lambda p: p.pop("_sort"))
         out[cat] = {"title": cat_title, "items": pieces}
+        if parent:
+            out[cat]["parent"] = parent
         total += len(pieces)
+    ai_root = ROOT / "art-uploads" / "ai"
+    known = {pathlib.Path(f).name for _, f in AI_SECTIONS.values()}
+    if ai_root.is_dir():
+        for p in sorted(ai_root.iterdir()):
+            if p.name.startswith((".", "__")):
+                continue
+            if p.is_file() and p.suffix.lower() in IMAGES:
+                problems.append((p.relative_to(ROOT).as_posix(), "it is not inside a section folder (cubes, vehicles, abstract, experiments, design), so it is not shown: move it into one"))
+            elif p.is_dir() and p.name not in known:
+                problems.append((p.relative_to(ROOT).as_posix() + "/", "this is not a section folder (use cubes, vehicles, abstract, experiments or design), so it is not shown"))
     write_js("art.js", "ART", out)
     report = [f"Art check: {total} image(s) are on the site."]
     if problems:

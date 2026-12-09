@@ -10,7 +10,7 @@ Version 1 of the site, with the moon page, moon workflow and full footer from Ve
 
 ## Art — upload an image + a text file (10 placeholders per category)
 
-1. Open `art-uploads/<category>/` (`moods`, `abstract`, `people`, `miscellaneous`, `ai`) → **Add file → Upload files**.
+1. Open `art-uploads/<category>/` (`moods`, `abstract`, `people`, `miscellaneous`; for AI use `ai/cubes`, `ai/vehicles`, `ai/abstract`, `ai/experiments`, `ai/design`) → **Add file → Upload files**.
 2. Upload the image (e.g. `sunset.jpg`) and a text file with the same name (`sunset.txt`): line 1 title, line 2 optional date, then the caption.
 3. Commit. The **Build site** workflow adds it to the list, gives it its own page (`item.html?c=moods&id=sunset`) and includes it in Anything. Newest first.
 
