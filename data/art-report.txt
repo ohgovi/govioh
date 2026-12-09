@@ -1,2 +1,10 @@
-Art check: 0 image(s) are on the site.
-No problems found.
+Art check: 98 image(s) are on the site.
+8 image(s) were left off because the browser cannot show them:
+  - art-uploads/ai/experiments/DALL·E 2022-07-03 23.50.40 - indian young man driving to work at 6 am in a black hatchback while it thunders, nordic painting.png: it is not inside a section folder (vizag-gateways, food-landscapes), so it is not shown: move it into one
+  - art-uploads/ai/experiments/DALL·E 2022-07-04 23.39.19 - four brown boys hanging on a balcony on a rainy night with warm light and rum, impressionist painting.png: it is not inside a section folder (vizag-gateways, food-landscapes), so it is not shown: move it into one
+  - art-uploads/ai/experiments/DALL·E 2022-07-04 23.50.12 - apartment in south of france overlooking the sea with wooden floors and warm furniture, 1990s photo.png: it is not inside a section folder (vizag-gateways, food-landscapes), so it is not shown: move it into one
+  - art-uploads/ai/experiments/DALL·E 2022-07-04 23.58.45 - easel with an abstract painting on a warm afternoon in an old white apartment with trees and birds, photo.png: it is not inside a section folder (vizag-gateways, food-landscapes), so it is not shown: move it into one
+  - art-uploads/ai/experiments/DALL·E 2022-07-09 12.50.04 - brown man sitting on a cushion on the floor looking at his phone with calico cat licking itself beside him and open pizza box on the floor, oil painti.png: it is not inside a section folder (vizag-gateways, food-landscapes), so it is not shown: move it into one
+  - art-uploads/ai/experiments/DALL·E 2023-06-18 12.23.14 - cubes connecting to each other over dimensions, in the style of abstract paintings using palette knives.png: it is not inside a section folder (vizag-gateways, food-landscapes), so it is not shown: move it into one
+  - art-uploads/ai/experiments/DALL·E 2023-06-18 13.07.14 - thoughts at dusk, surrealist geometric painting.png: it is not inside a section folder (vizag-gateways, food-landscapes), so it is not shown: move it into one
+  - art-uploads/ai/experiments/DALL·E 2023-06-18 15.42.10 - house by the sea, mid-century modern.png: it is not inside a section folder (vizag-gateways, food-landscapes), so it is not shown: move it into one
