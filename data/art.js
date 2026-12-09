@@ -382,6 +382,36 @@ window.ART = {
     "title": "Abstract",
     "items": [
       {
+        "slug": "0-0",
+        "title": "0 0",
+        "image": "art-uploads/ai/abstract/0_0.png",
+        "caption": ""
+      },
+      {
+        "slug": "ohgovi-2d-technical-drawing-hatch-and-stipple-texture-thoughts-768e898a-f27d-4052-a162-cb42b2dcabe9",
+        "title": "ohgovi 2D technical drawing hatch and stipple texture thoughts 768e898a f27d 4052 a162 cb42b2dcabe9",
+        "image": "art-uploads/ai/abstract/ohgovi_2D_technical_drawing_hatch_and_stipple_texture_thoughts__768e898a-f27d-4052-a162-cb42b2dcabe9.png",
+        "caption": ""
+      },
+      {
+        "slug": "ohgovi-circle-inside-a-square-edges-touching-tangents-at-one-po-0a869551-0c34-4a72-ad40-e4aff45ba3ab",
+        "title": "ohgovi circle inside a square edges touching tangents at one po 0a869551 0c34 4a72 ad40 e4aff45ba3ab",
+        "image": "art-uploads/ai/abstract/ohgovi_circle_inside_a_square_edges_touching_tangents_at_one_po_0a869551-0c34-4a72-ad40-e4aff45ba3ab.png",
+        "caption": ""
+      },
+      {
+        "slug": "ohgovi-infinite-tangents-at-one-point-on-the-circumference-of-a-8d62abe7-5b66-4d63-ac49-983b8d2ecad5",
+        "title": "ohgovi infinite tangents at one point on the circumference of a 8d62abe7 5b66 4d63 ac49 983b8d2ecad5",
+        "image": "art-uploads/ai/abstract/ohgovi_infinite_tangents_at_one_point_on_the_circumference_of_a_8d62abe7-5b66-4d63-ac49-983b8d2ecad5.png",
+        "caption": ""
+      },
+      {
+        "slug": "ohgovi-multiple-lines-radially-intersecting-on-the-top-of-the-c-5abb2d27-ee95-4143-9ea1-20eb9a49c707-1",
+        "title": "ohgovi multiple lines radially intersecting on the top of the c 5abb2d27 ee95 4143 9ea1 20eb9a49c707 (1)",
+        "image": "art-uploads/ai/abstract/ohgovi_multiple_lines_radially_intersecting_on_the_top_of_the_c_5abb2d27-ee95-4143-9ea1-20eb9a49c707%20%281%29.png",
+        "caption": ""
+      },
+      {
         "slug": "dall-e-2022-07-01-17-12-07-an-abstract-painting-of-a-calico-cat-drinking-hot-chocolate-in-the-rain-on-a-sofa",
         "title": "DALL·E 2022 07 01 17.12.07   An abstract painting of a calico cat drinking hot chocolate in the rain on a sofa",
         "image": "art-uploads/ai/abstract/DALL%C2%B7E%202022-07-01%2017.12.07%20-%20An%20abstract%20painting%20of%20a%20calico%20cat%20drinking%20hot%20chocolate%20in%20the%20rain%20on%20a%20sofa.png",
