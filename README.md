@@ -84,3 +84,17 @@ The Anything button picks one random single item from every category: any art pi
 - `scripts/build_site.py`, `templates/` — the builder for words, art and music
 - `.github/workflows/` — the two automatic workflows
 - Optional font: put `EditorialNew-Regular.woff2` in a `fonts/` folder (licensed, not included; Georgia is used otherwise).
+
+## Link previews
+
+`site-url.txt` holds the site address (one line). `scripts/build_site.py` uses it to add preview tags
+(title, description, image) between `<!-- preview -->` markers on every page, so links shared on WhatsApp,
+Instagram DMs etc. show a card. Songs and videos with a YouTube link use its thumbnail; other pages use `og-image.png`.
+Words entries are updated automatically. If you change the address or add a new hand-made page, run the build
+(`python3 scripts/build_site.py`) and upload the changed pages, or just copy an existing page and edit it.
+
+## Playlist mode, grid and keyboard
+
+- Music/video pages with a YouTube link have a "Playlist" button: when a song ends, the next one starts. "Play all" on a list page starts from the top.
+- Art pages have List / Carousel / Grid views; Moods also has an "Index" view (default there).
+- Left/right arrow keys go to the previous/next item on any item page; Esc goes back to the list.

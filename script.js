@@ -5,6 +5,7 @@
   var MUSIC = window.MUSIC || {};
   var VIDEOS = window.VIDEOS || {};
   var root = document.body.getAttribute("data-root") || "";
+  var onEnded = null; // set by song/video pages in playlist mode
 
   function itemsOf(group, cat) { return group[cat] && Array.isArray(group[cat].items) ? group[cat].items : []; }
   function el(tag, cls, text) {
@@ -50,6 +51,16 @@
       if (!songs.length) songs = itemsOf(VIDEOS, catId);
     }
     if (!songs.length) tracks.parentNode.appendChild(emptyBox());
+    var firstYt = null;
+    if (!/^all-/.test(catId || "")) songs.forEach(function (it) { if (!firstYt && it.yt) firstYt = it; });
+    if (firstYt && songs.length > 1) {
+      var play = link(firstYt.url + "?play=1", "\u25B6 Play all", "btn");
+      play.setAttribute("data-testid", "play-all");
+      play.addEventListener("click", function () { try { localStorage.setItem("playlist", "1"); } catch (e) {} });
+      var holder = el("p", "playall");
+      holder.appendChild(play);
+      tracks.parentNode.insertBefore(holder, tracks);
+    }
     songs.forEach(function (it) {
       var li = el("li");
       li.appendChild(link(it.url, it.title || "Untitled"));
@@ -94,6 +105,8 @@
     pieces.forEach(function (p) {
       var it = p.it;
       var fig = el("figure");
+      fig.setAttribute("data-title", it.title || "Untitled");
+      fig.setAttribute("data-slug", it.slug);
       var a = link(artUrl(p.cat, it.slug));
       var img = el("img");
       img.src = it.image; img.alt = it.title || "Artwork"; img.loading = "lazy";
@@ -178,9 +191,49 @@
     var list = itemsOf(group, cat);
     var n = indexOf(list, slug);
     var spot = document.getElementById("song-nav");
+    var ytBox = document.querySelector("[data-youtube] .yt-thumb");
+    if (spot && ytBox && n >= 0 && list.length > 1) setupPlaylist(spot, ytBox, list, n);
     if (spot && n >= 0 && list.length > 1) {
       spot.parentNode.replaceChild(pager(list.length, n, function (i) { return root + list[i].url; }), spot);
     }
+  }
+
+  // Playlist mode: when a YouTube player reports "ended", run onEnded (set by song/video pages)
+  window.addEventListener("message", function (e) {
+    if (!/^https:\/\/www\.youtube(-nocookie)?\.com$/.test(e.origin)) return;
+    var d = e.data;
+    if (typeof d === "string") { try { d = JSON.parse(d); } catch (x) { return; } }
+    if (!d) return;
+    var ended = (d.event === "onStateChange" && d.info === 0) ||
+                (d.event === "infoDelivery" && d.info && d.info.playerState === 0);
+    if (ended && onEnded) { var f = onEnded; onEnded = null; f(); }
+  });
+
+  function setupPlaylist(spot, thumb, list, n) {
+    var next = null;
+    for (var k = n + 1; k < list.length; k++) if (list[k].yt) { next = list[k]; break; }
+    var on = false;
+    try { on = localStorage.getItem("playlist") === "1"; } catch (e) {}
+    var row = el("p", "playlist");
+    var btn = el("button", "btn");
+    btn.type = "button";
+    btn.setAttribute("data-testid", "playlist-toggle");
+    var info = el("span", "playlist-next");
+    row.appendChild(btn); row.appendChild(info);
+    spot.parentNode.insertBefore(row, spot);
+    function arm() {
+      btn.textContent = "Playlist: " + (on ? "on" : "off");
+      btn.classList.toggle("on", on);
+      info.textContent = on ? (next ? "Up next: " + next.title : "Last one in this list") : "Plays the next song when this one ends";
+      onEnded = on && next ? function () { location.href = root + next.url + "?play=1"; } : null;
+    }
+    btn.addEventListener("click", function () {
+      on = !on;
+      try { localStorage.setItem("playlist", on ? "1" : "0"); } catch (e) {}
+      arm();
+    });
+    arm();
+    if (on && /[?&]play=1/.test(location.search)) thumb.click();
   }
 
   // Click-to-play YouTube preview (thumbnail first, the player loads on click)
@@ -196,7 +249,12 @@
     btn.appendChild(el("span", "yt-play", "\u25B6 Play"));
     btn.addEventListener("click", function () {
       var f = el("iframe");
-      f.src = "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1";
+      f.src = "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1&rel=0&enablejsapi=1&origin=" + encodeURIComponent(location.origin);
+      f.addEventListener("load", function () {
+        // ask the player to report its state, so we know when the song ends (playlist mode)
+        var ask = function () { try { f.contentWindow.postMessage(JSON.stringify({ event: "listening", id: 1, channel: "widget" }), "*"); } catch (e) {} };
+        ask(); setTimeout(ask, 600); setTimeout(ask, 2000);
+      });
       f.title = "YouTube video";
       f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
       f.allowFullscreen = true;
@@ -220,9 +278,37 @@
     box.appendChild(f);
   }
 
-  // ---------- list / carousel toggle for art pages ----------
+  // ---------- view toggle for art pages: list / carousel / grid (+ index on Moods) ----------
+  function hash(str) {
+    var h = 0;
+    for (var k = 0; k < str.length; k++) h = (h * 31 + str.charCodeAt(k)) >>> 0;
+    return h;
+  }
   function artToggle(box) {
     var figs = box.querySelectorAll("figure");
+    var bar = document.querySelector(".viewtoggle");
+    var isMoods = catId === "moods";
+    var storeKey = "artView" + (isMoods ? "-moods" : "");
+    var valid = ["list", "carousel", "grid"].concat(isMoods ? ["scatter"] : []);
+    if (bar) {
+      var after = bar.querySelector('[data-view="carousel"]');
+      [["grid", "Grid"]].concat(isMoods ? [["scatter", "Index"]] : []).forEach(function (v) {
+        var b = el("button", "btn", v[1]);
+        b.type = "button";
+        b.setAttribute("data-view", v[0]);
+        after.parentNode.insertBefore(b, after.nextSibling);
+        after = b;
+      });
+    }
+    // Moods index: every piece gets a steady size and a nudge, so the page looks scattered but never reshuffles
+    if (isMoods) {
+      figs.forEach(function (f) {
+        var h = hash(f.getAttribute("data-slug") || "");
+        f.setAttribute("data-size", String(h % 3));
+        f.style.setProperty("--dx", ((h >> 3) % 41 - 20) + "px");
+        f.style.setProperty("--dy", ((h >> 9) % 61 - 30) + "px");
+      });
+    }
     var buttons = document.querySelectorAll(".viewtoggle [data-view]");
     var nav = el("div", "carousel-nav");
     nav.hidden = true;
@@ -235,12 +321,13 @@
       count.textContent = (i + 1) + " / " + figs.length;
     }
     function setView(v) {
-      var carousel = v === "carousel" && figs.length > 0;
-      box.className = "art " + (carousel ? "carousel" : "list");
-      nav.hidden = !carousel;
-      buttons.forEach(function (b) { b.classList.toggle("on", b.dataset.view === (carousel ? "carousel" : "list")); });
-      if (carousel) show();
-      try { localStorage.setItem("artView", v); } catch (e) {}
+      if (valid.indexOf(v) < 0) v = "list";
+      if (v === "carousel" && !figs.length) v = "list";
+      box.className = "art " + v;
+      nav.hidden = v !== "carousel";
+      buttons.forEach(function (b) { b.classList.toggle("on", b.dataset.view === v); });
+      if (v === "carousel") show();
+      try { localStorage.setItem(storeKey, v); } catch (e) {}
     }
     buttons.forEach(function (b) { b.addEventListener("click", function () { setView(b.dataset.view); }); });
     nav.addEventListener("click", function (e) {
@@ -255,9 +342,23 @@
       if (e.key === "ArrowLeft") { i = (i - 1 + figs.length) % figs.length; show(); }
     });
     var saved = null;
-    try { saved = localStorage.getItem("artView"); } catch (e) {}
-    if (saved === "carousel") setView("carousel");
+    try { saved = localStorage.getItem(storeKey); } catch (e) {}
+    if (!saved && isMoods) saved = "scatter";
+    if (saved && saved !== "list") setView(saved);
   }
+
+  // ---------- keyboard: arrows = previous / next item, Esc = back to the list ----------
+  document.addEventListener("keydown", function (e) {
+    if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    var t = e.target;
+    if (t && (/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) || t.isContentEditable)) return;
+    var nav = document.querySelector(".item-nav");
+    var go = null;
+    if (e.key === "ArrowLeft" && nav) go = nav.querySelectorAll("a")[0];
+    else if (e.key === "ArrowRight" && nav) go = nav.querySelectorAll("a")[1];
+    else if (e.key === "Escape") go = document.querySelector(".item .back a");
+    if (go) { e.preventDefault(); go.click(); }
+  });
 
   // ---------- most recent moon sighting ----------
   var moon = document.getElementById("moon-image");

@@ -395,6 +395,7 @@ def build_pages(folder_name, cats, js_name, var):
             note = re.search(r'<p class="note">(.*?)</p>', text, re.S)
             items.append({"slug": page.stem, "title": clean(h1.group(1)) if h1 else page.stem,
                           "note": clean(note.group(1)) if note else "",
+                          "yt": bool(re.search(r'data-youtube="[^"]+"', text)),
                           "url": f"{folder_name}/{folder.name}/{quote(page.name)}"})
         out[folder.name] = {"title": cats.get(folder.name, folder.name.replace("-", " ").capitalize()),
                             "items": items}
@@ -411,6 +412,79 @@ def build_videos():
     return build_pages("videos", VIDEO_CATS, "videos.js", "VIDEOS")
 
 
+def site_url():
+    f = ROOT / "site-url.txt"
+    url = f.read_text(encoding="utf-8").strip() if f.exists() else ""
+    if url and not url.startswith("http"):
+        url = "https://" + url
+    return url.rstrip("/")
+
+
+def apply_previews():
+    """Adds link-preview tags (title, description, image) to every page, so shared links look good.
+
+    Pages get a block between <!-- preview --> and <!-- /preview -->, rebuilt each time.
+    Music/video pages with a YouTube link use its thumbnail; everything else uses og-image.png.
+    The site address comes from site-url.txt.
+    """
+    site = site_url()
+    if not site:
+        print("NOTE: site-url.txt is empty, so link previews were skipped.")
+        return 0
+    pages = [p for p in ROOT.glob("*.html")]
+    for folder in ("music", "videos", "words"):
+        pages += list((ROOT / folder).rglob("*.html"))
+    count = 0
+    for page in sorted(pages):
+        text = page.read_text(encoding="utf-8")
+        text = re.sub(r"\n?<!-- preview -->.*?<!-- /preview -->", "", text, flags=re.S)
+        if "</head>" not in text:
+            continue
+        rel = page.relative_to(ROOT).as_posix()
+        visible = re.sub(r"<!--.*?-->", "", text, flags=re.S)
+        t = re.search(r"<title>(.*?)</title>", visible, re.S)
+        title = html.unescape(t.group(1)).strip() if t else "Govi Oh"
+        h1 = re.search(r"<h1[^>]*>(.*?)</h1>", visible, re.S)
+        h1 = clean(h1.group(1)) if h1 else title
+        desc = "Art, music, words and videos by Govi Oh."
+        kind = "website"
+        if rel.startswith("music/"):
+            desc = f"{h1}: music by Govi Oh."
+        elif rel.startswith("videos/"):
+            desc = f"{h1}: video by Govi Oh."
+        elif rel.startswith("words/"):
+            kind = "article"
+            para = re.search(r'<p(?![^>]*class="date")[^>]*>(.*?)</p>', visible.split("<article>", 1)[-1], re.S)
+            body = " ".join(clean(para.group(1)).split()) if para else ""
+            desc = (body[:157].rsplit(" ", 1)[0] + "...") if len(body) > 160 else (body or desc)
+        elif rel not in ("index.html", "anything.html") and h1 and h1 != "Govi Oh":
+            desc = f"{h1}. Art, music, words and videos by Govi Oh."
+        image = f"{site}/og-image.png"
+        yt = re.search(r'data-youtube="[^"]*(?:youtu\.be/|[?&]v=|embed/|shorts/|live/)([\w-]{11})', visible)
+        if yt:
+            image = f"https://i.ytimg.com/vi/{yt.group(1)}/hqdefault.jpg"
+        url = f"{site}/" if rel == "index.html" else f"{site}/{quote(rel)}"
+        e = lambda v: html.escape(v, quote=True)
+        block = "\n".join([
+            "<!-- preview -->",
+            f'<meta name="description" content="{e(desc)}">',
+            '<meta property="og:site_name" content="Govi Oh">',
+            f'<meta property="og:type" content="{kind}">',
+            f'<meta property="og:title" content="{e(title)}">',
+            f'<meta property="og:description" content="{e(desc)}">',
+            f'<meta property="og:url" content="{e(url)}">',
+            f'<meta property="og:image" content="{e(image)}">',
+            '<meta name="twitter:card" content="summary_large_image">',
+            f'<meta name="twitter:image" content="{e(image)}">',
+            "<!-- /preview -->",
+        ])
+        text = text.replace("</head>", block + "\n</head>", 1)
+        page.write_text(text, encoding="utf-8")
+        count += 1
+    return count
+
+
 if __name__ == "__main__":
     convert_phone_photos()
     print(f"Built {build_words()} words entries, {build_art()} art pieces, {build_music()} songs, {build_videos()} videos.")
+    print(f"Link previews added to {apply_previews()} pages.")
