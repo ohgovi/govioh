@@ -16,11 +16,6 @@ window.POSTS = [
     "date": "3 November 2026"
   },
   {
-    "slug": "the-door",
-    "title": "The Door",
-    "date": "2 November 2026"
-  },
-  {
     "slug": "an-answer",
     "title": "An answer",
     "date": "2 November 2026"
@@ -43,6 +38,11 @@ window.POSTS = [
   {
     "slug": "the-tree",
     "title": "The Tree",
+    "date": "27 March 2026"
+  },
+  {
+    "slug": "the-door",
+    "title": "The Door",
     "date": "27 March 2026"
   },
   {
