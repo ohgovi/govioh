@@ -1,11 +1,6 @@
 // Built automatically from blog-uploads/. Do not edit.
 window.POSTS = [
   {
-    "slug": "the-office",
-    "title": "The Office",
-    "date": "1 December 2026"
-  },
-  {
     "slug": "the-tree",
     "title": "The Tree",
     "date": "1 December 2026"
@@ -13,11 +8,6 @@ window.POSTS = [
   {
     "slug": "wordless",
     "title": "Wordless",
-    "date": "1 December 2026"
-  },
-  {
-    "slug": "the-door",
-    "title": "The Door",
     "date": "1 December 2026"
   },
   {
@@ -44,6 +34,16 @@ window.POSTS = [
     "slug": "the-elegance-police",
     "title": "The Elegance Police",
     "date": "3 November 2026"
+  },
+  {
+    "slug": "the-door",
+    "title": "The Door",
+    "date": "2 November 2026"
+  },
+  {
+    "slug": "the-office",
+    "title": "The Office",
+    "date": "30 October 2026"
   },
   {
     "slug": "war",
