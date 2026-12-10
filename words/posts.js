@@ -16,11 +16,6 @@ window.POSTS = [
     "date": "1 December 2026"
   },
   {
-    "slug": "am-i-a-tool",
-    "title": "Am I a Tool?",
-    "date": "1 December 2026"
-  },
-  {
     "slug": "the-coconut",
     "title": "The Coconut",
     "date": "3 November 2026"
@@ -49,6 +44,11 @@ window.POSTS = [
     "slug": "the-wound",
     "title": "The Wound",
     "date": "26 October 2026"
+  },
+  {
+    "slug": "am-i-a-tool",
+    "title": "Am I a Tool?",
+    "date": "26 March 2026"
   },
   {
     "slug": "mokshalayam",
