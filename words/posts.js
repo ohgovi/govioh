@@ -1,11 +1,6 @@
 // Built automatically from blog-uploads/. Do not edit.
 window.POSTS = [
   {
-    "slug": "wordless",
-    "title": "Wordless",
-    "date": "1 December 2026"
-  },
-  {
     "slug": "the-coconut",
     "title": "The Coconut",
     "date": "3 November 2026"
@@ -19,6 +14,11 @@ window.POSTS = [
     "slug": "an-answer",
     "title": "An answer",
     "date": "2 November 2026"
+  },
+  {
+    "slug": "wordless",
+    "title": "Wordless",
+    "date": "1 November 2026"
   },
   {
     "slug": "the-office",
